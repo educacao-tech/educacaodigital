@@ -194,23 +194,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Animação de entrada para cards e títulos
-    const animatedElements = document.querySelectorAll('.card, .section-title');
-    if (animatedElements.length > 0) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target); // Anima apenas uma vez
-                }
+    // Animação de entrada suave para cards, seções e acordeões
+    const revealElements = document.querySelectorAll('.section-title, .card, .accordion-item, .video-card, .inclusao-card');
+    if (revealElements.length > 0) {
+        if ('IntersectionObserver' in window) {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.05
             });
-        }, {
-            threshold: 0.1 // Inicia a animação quando 10% do card está visível
-        });
 
-        animatedElements.forEach(el => {
-            observer.observe(el);
-        });
+            revealElements.forEach(el => revealObserver.observe(el));
+        } else {
+            revealElements.forEach(el => el.classList.add('is-visible'));
+        }
     }
 
     // ScrollSpy: Destacar menu ativo
@@ -255,25 +258,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }, observerOptions);
 
         sections.forEach(section => observer.observe(section));
-    }
-
-    // Animações de Rolagem (Scroll Reveal para cards e títulos)
-    const revealElements = document.querySelectorAll('.section-title, .card, .accordion-item');
-    if (revealElements.length > 0) {
-        const revealObserver = new IntersectionObserver((entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target); // Anima uma única vez
-                }
-            });
-        }, {
-            root: null,
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
-
-        revealElements.forEach(el => revealObserver.observe(el));
     }
 
     // Controle do Tema (Dark/Light Mode)
