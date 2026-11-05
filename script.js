@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Animação de entrada suave para cards, seções e acordeões
-    const revealElements = document.querySelectorAll('.section-title, .card, .accordion-item, .video-card, .inclusao-card');
+    const revealElements = document.querySelectorAll('.section-title, .card, .accordion-item, .video-card, .inclusao-card, .mostra-destaque-card');
     if (revealElements.length > 0) {
         if ('IntersectionObserver' in window) {
             const revealObserver = new IntersectionObserver((entries, observer) => {
@@ -1576,4 +1576,147 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     renderBnccCards();
+
+    // --- CONTROLE DO CARROSSEL DE DESTAQUES ---
+    const carouselContainer = document.getElementById('destaques-carousel');
+    const carouselTrack = document.getElementById('carousel-track');
+
+    if (carouselContainer && carouselTrack) {
+        const slides = carouselTrack.querySelectorAll('.carousel-slide');
+        const prevBtn = document.getElementById('carousel-prev-btn');
+        const nextBtn = document.getElementById('carousel-next-btn');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const currentIndexDisplay = document.getElementById('carousel-current-index');
+        const totalSlides = slides.length;
+
+        let currentIndex = 0;
+        let autoplayTimer = null;
+        let isHovered = false;
+
+        const updateCarousel = (newIndex) => {
+            if (newIndex < 0) {
+                currentIndex = totalSlides - 1;
+            } else if (newIndex >= totalSlides) {
+                currentIndex = 0;
+            } else {
+                currentIndex = newIndex;
+            }
+
+            // Animação de deslizamento
+            carouselTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+            // Atualização dos indicadores (dots)
+            dots.forEach((dot, idx) => {
+                const isActive = idx === currentIndex;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
+
+            // Atualização do contador visual
+            if (currentIndexDisplay) {
+                currentIndexDisplay.textContent = currentIndex + 1;
+            }
+        };
+
+        const startAutoplay = () => {
+            stopAutoplay();
+            autoplayTimer = setInterval(() => {
+                if (!isHovered) {
+                    updateCarousel(currentIndex + 1);
+                }
+            }, 6000); // 6 segundos por slide
+        };
+
+        const stopAutoplay = () => {
+            if (autoplayTimer) {
+                clearInterval(autoplayTimer);
+                autoplayTimer = null;
+            }
+        };
+
+        const resetAutoplay = () => {
+            stopAutoplay();
+            startAutoplay();
+        };
+
+        // Eventos dos botões de navegação
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                updateCarousel(currentIndex - 1);
+                resetAutoplay();
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                updateCarousel(currentIndex + 1);
+                resetAutoplay();
+            });
+        }
+
+        // Eventos dos dots
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const targetIndex = parseInt(dot.getAttribute('data-index'), 10);
+                if (!isNaN(targetIndex)) {
+                    updateCarousel(targetIndex);
+                    resetAutoplay();
+                }
+            });
+        });
+
+        // Pausa no hover do mouse para leitura confortável
+        carouselContainer.addEventListener('mouseenter', () => {
+            isHovered = true;
+        });
+
+        carouselContainer.addEventListener('mouseleave', () => {
+            isHovered = false;
+        });
+
+        // Suporte para acessibilidade via teclado (Setas Esquerda / Direita)
+        carouselContainer.setAttribute('tabindex', '0');
+        carouselContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                updateCarousel(currentIndex - 1);
+                resetAutoplay();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                updateCarousel(currentIndex + 1);
+                resetAutoplay();
+            }
+        });
+
+        // Suporte a Touch Swipe (arrastar no celular)
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carouselContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            isHovered = true;
+        }, { passive: true });
+
+        carouselContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            isHovered = false;
+            const swipeDistance = touchEndX - touchStartX;
+
+            if (Math.abs(swipeDistance) > 40) {
+                if (swipeDistance < 0) {
+                    // Swipe para a esquerda (próximo slide)
+                    updateCarousel(currentIndex + 1);
+                } else {
+                    // Swipe para a direita (slide anterior)
+                    updateCarousel(currentIndex - 1);
+                }
+                resetAutoplay();
+            }
+        }, { passive: true });
+
+        // Inicia o carrossel
+        updateCarousel(0);
+        startAutoplay();
+    }
+
 });
