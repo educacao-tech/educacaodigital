@@ -15,7 +15,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Link para o arquivo CSS -->
     <link rel="icon" href="logo.png" type="image/png">
@@ -28,7 +28,34 @@
     <a href="#planejamentos" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
 
     <!-- Navegação -->
-    <header>
+    <header class="site-header">
+        <!-- Barra Institucional Superior (Padrão batatais.sp.gov.br) -->
+        <div class="header-info">
+            <div class="header-info-inner">
+                <div class="header-info-left">
+                    <a href="https://www.batatais.sp.gov.br" target="_blank" rel="noopener noreferrer" class="header-info-link" title="Portal Oficial da Prefeitura de Batatais">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+                        <span>Prefeitura Municipal de Batatais</span>
+                    </a>
+                    <span class="header-info-sep" aria-hidden="true">|</span>
+                    <span class="header-info-dept">Secretaria Municipal de Educação</span>
+                </div>
+                <div class="header-info-right">
+                    <div class="a11y-toolbar" role="group" aria-label="Ferramentas de Acessibilidade">
+                        <button type="button" class="a11y-btn" id="a11y-font-dec" title="Diminuir tamanho da fonte" aria-label="Diminuir fonte">A-</button>
+                        <button type="button" class="a11y-btn" id="a11y-font-reset" title="Tamanho padrão da fonte" aria-label="Fonte padrão">A</button>
+                        <button type="button" class="a11y-btn" id="a11y-font-inc" title="Aumentar tamanho da fonte" aria-label="Aumentar fonte">A+</button>
+                        <button type="button" class="a11y-btn a11y-contrast-btn" id="a11y-contrast-toggle" title="Alternar Alto Contraste" aria-pressed="false">
+                            <span aria-hidden="true">◐</span> Contraste
+                        </button>
+                    </div>
+                    <span class="header-info-sep" aria-hidden="true">|</span>
+                    <a href="https://www.batatais.sp.gov.br" target="_blank" rel="noopener noreferrer" class="header-info-pill">
+                        batatais.sp.gov.br ↗
+                    </a>
+                </div>
+            </div>
+        </div>
         <nav>
             <a href="https://sites.google.com/educacao.batatais.sp.gov.br/seceduc/in%c3%adcio" class="logo" target="_top">
                 <img src="logo.png" alt="Logo EduMídia" width="150" height="40">
@@ -38,6 +65,7 @@
             <!-- Substitua 'SEU-SITE' pela URL final do seu Google Sites -->
             <ul class="nav-links" id="nav-links">
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#destaques" target="_top">Destaques</a></li>
+                <li><a href="https://sites.google.com/view/edumidia-batatais/#noticias" target="_top">Notícias</a></li>
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#planejamentos" target="_top">Planejamentos</a></li>
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#atividades" target="_top">Atividades</a></li>
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#mostra-atividades" target="_top">Mostra de Atividades</a></li>
@@ -119,6 +147,34 @@
         </div>
     </section>
 
+    <!-- Faixa de Acesso Rápido (Padrão "Serviços em Destaque" batatais.sp.gov.br) -->
+    <section id="acesso-rapido" class="highlights-bar" aria-label="Acesso Rápido aos Serviços">
+        <div class="highlights-bar-inner">
+            <div class="highlights-grid">
+                <a href="https://drive.google.com/file/d/1UHh3iLtP54oTOKOUK-8CGi44D_cobQwI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="highlight-card">
+                    <span class="highlight-card-icon" aria-hidden="true">📄</span>
+                    <span>Currículo EF1 (PDF)</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/177WODrM4SrMP3Hjqtmz4akIFkQHRS0rB?usp=sharing" target="_blank" rel="noopener noreferrer" class="highlight-card">
+                    <span class="highlight-card-icon" aria-hidden="true">📘</span>
+                    <span>Livros Didáticos</span>
+                </a>
+                <a href="#planejamentos" class="highlight-card">
+                    <span class="highlight-card-icon" aria-hidden="true">📚</span>
+                    <span>Planejamentos EF1</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="highlight-card" data-mostra-link="true">
+                    <span class="highlight-card-icon" aria-hidden="true">🎨</span>
+                    <span>Mostra Formativa</span>
+                </a>
+                <a href="#busca-bncc" class="highlight-card">
+                    <span class="highlight-card-icon" aria-hidden="true">🔍</span>
+                    <span>Busca BNCC</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <!-- Seção: Carrossel com Destaques -->
     <section id="destaques" class="section section-destaques">
         <div class="destaques-header">
@@ -141,7 +197,7 @@
                                 <h3 class="slide-title">Mostra de Atividades Pedagógicas</h3>
                                 <p class="slide-desc">Acesse a pasta oficial no Google Drive com os registros, dinâmicas, fotografias e produções compartilhadas pelos professores durante os encontros de formação em Educação Digital e Midiática.</p>
                                 <div class="slide-actions">
-                                    <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-primary">
+                                    <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-primary" data-mostra-link="true">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                                         Acessar Pasta no Drive
                                     </a>
@@ -269,11 +325,30 @@
         </div>
     </section>
 
+    <!-- Seção: Últimas Notícias e Comunicados (Layout Editorial batatais.sp.gov.br) -->
+    <section id="noticias" class="section bg-light section-news">
+        <h2 class="section-title">Últimas Notícias e Comunicados</h2>
+        <div class="section-intro">
+            <p>Acompanhe os avisos oficiais, encontros formativos, calendário de entregas e novidades da Educação Digital na rede municipal de Batatais.</p>
+        </div>
+        <div class="news-editorial-grid" id="news-editorial-grid">
+            <!-- Renderizado dinamicamente via script.js (gerenciável pelo Painel Admin) -->
+        </div>
+    </section>
+
     <!-- Menu de Planejamentos (1º ao 5º Ano) -->
     <section id="planejamentos" class="section">
         <h2 class="section-title">Planejamentos Anuais (EF1) da rede Municipal de Batatais</h2>
         <div class="section-intro">
             <p>Acesse os roteiros de aprendizagem e materiais didáticos organizados por ano e bimestre.</p>
+        </div>
+        <div class="bimestre-filter-bar" data-target-section="planejamentos" role="group" aria-label="Filtrar planejamentos por bimestre">
+            <span class="bimestre-filter-label">Filtrar por bimestre:</span>
+            <button type="button" class="bimestre-filter-btn active" data-bimestre="all">Todos</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="1">1º Bimestre</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="2">2º Bimestre</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="3">3º Bimestre</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="4">4º Bimestre</button>
         </div>
         <div class="accordion-container">
             <!-- 1º Ano -->
@@ -395,6 +470,14 @@
         <div class="section-intro">
             <p>Sugestões de atividades práticas para aplicação em sala de aula, organizadas por ano e bimestre.</p>
         </div>
+        <div class="bimestre-filter-bar" data-target-section="atividades" role="group" aria-label="Filtrar atividades por bimestre">
+            <span class="bimestre-filter-label">Filtrar por bimestre:</span>
+            <button type="button" class="bimestre-filter-btn active" data-bimestre="all">Todos</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="1">1º Bimestre</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="2">2º Bimestre</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="3">3º Bimestre</button>
+            <button type="button" class="bimestre-filter-btn" data-bimestre="4">4º Bimestre</button>
+        </div>
         <div class="accordion-container">
             <!-- 1º Ano -->
             <details class="accordion-item" data-ano="1">
@@ -494,7 +577,7 @@
                     <p>Acesse a pasta oficial no Google Drive com os registros, dinâmicas, fotografias e produções compartilhadas pelos professores durante os encontros de formação em Educação Digital e Midiática.</p>
                 </div>
                 <div class="mostra-destaque-action">
-                    <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-mostra-destaque" title="Abrir pasta da Mostra do Encontro Formativo no Google Drive">
+                    <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-mostra-destaque" data-mostra-link="true" title="Abrir pasta da Mostra do Encontro Formativo no Google Drive">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
                         <span>Acessar Encontro Formativo</span>
                         <svg class="external-arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
@@ -596,7 +679,7 @@
             </div>
 
             <div class="bncc-search-stats" id="bncc-search-stats">
-                Mostrando <strong id="bncc-count-visible">11</strong> de 11 habilidades da BNCC Computação
+                Mostrando <strong id="bncc-count-visible">41</strong> de <strong id="bncc-count-total">41</strong> habilidades oficiais da BNCC Computação (1º ao 5º Ano)
             </div>
         </div>
 
@@ -820,23 +903,51 @@
         </div>
     </section>
 
-    <footer>
-        <div class="footer-content">
-            <p>&copy; <span id="current-year">2024</span> EduMídia. Todos os direitos reservados.</p>
-            <a href="mailto:edm@educacao.batatais.sp.gov.br" class="footer-email">edm@educacao.batatais.sp.gov.br</a>
-            <div class="social-links">
-                <a href="#" aria-label="Link para o Facebook" title="Facebook">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
-                </a>
-                <a href="https://www.instagram.com/educacaodig/" target="_blank" rel="noopener noreferrer" aria-label="Link para o Instagram" title="Instagram">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.415 2.175 8.796 2.163 12 2.163zm0 1.441c-3.171 0-3.543.012-4.782.069-2.834.129-4.043 1.33-4.172 4.172-.057 1.239-.069 1.618-.069 4.782s.012 3.543.069 4.782c.129 2.841 1.338 4.043 4.172 4.172 1.239.057 1.611.069 4.782.069s3.543-.012 4.782-.069c2.834-.129 4.043-1.33 4.172-4.172.057-1.239.069-1.618.069-4.782s-.012-3.543-.069-4.782c-.129-2.841-1.338-4.043-4.172-4.172-1.239-.057-1.611-.069-4.782-.069zm0 5.838a3.558 3.558 0 1 0 0 7.116 3.558 3.558 0 0 0 0-7.116zm0 5.676a2.118 2.118 0 1 1 0-4.236 2.118 2.118 0 0 1 0 4.236zm6.225-8.212a.84.84 0 1 0 0 1.68.84.84 0 0 0 0-1.68z"/></svg>
-                </a>
-                <a href="#" aria-label="Link para o YouTube" title="YouTube">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </a>
+    <footer class="footer-institucional">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4 class="footer-title">Institucional</h4>
+                <ul class="footer-info-list">
+                    <li>Prefeitura Municipal da Estância Turística de Batatais</li>
+                    <li>Secretaria Municipal de Educação — Rede Municipal de Ensino</li>
+                    <li>Praça Dr. Paulo de Lima Corrêa, 1 — Centro, Batatais - SP</li>
+                    <li><a href="mailto:edm@educacao.batatais.sp.gov.br" class="footer-email">edm@educacao.batatais.sp.gov.br</a></li>
+                </ul>
             </div>
-            <div style="margin-top: 1rem;">
-                <button class="btn-admin-access" id="open-admin-login-btn" title="Área Administrativa de Gestão de Links">⚙️ Gestão de Links (Admin)</button>
+            <div class="footer-col">
+                <h4 class="footer-title">Acesso Rápido</h4>
+                <ul class="footer-nav-list">
+                    <li><a href="#destaques">Destaques</a></li>
+                    <li><a href="#noticias">Últimas Notícias</a></li>
+                    <li><a href="#planejamentos">Planejamentos Anuais (EF1)</a></li>
+                    <li><a href="#atividades">Atividades Práticas</a></li>
+                    <li><a href="#mostra-atividades">Mostra de Atividades</a></li>
+                    <li><a href="#busca-bncc">Busca de Habilidades BNCC</a></li>
+                    <li><a href="https://www.batatais.sp.gov.br" target="_blank" rel="noopener noreferrer">Portal da Prefeitura de Batatais ↗</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4 class="footer-title">Redes e Gestão</h4>
+                <div class="social-links">
+                    <a href="https://www.batatais.sp.gov.br" target="_blank" rel="noopener noreferrer" aria-label="Portal da Prefeitura de Batatais" title="Portal Oficial de Batatais">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/educacaodig/" target="_blank" rel="noopener noreferrer" aria-label="Link para o Instagram" title="Instagram @educacaodig">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.415 2.175 8.796 2.163 12 2.163zm0 1.441c-3.171 0-3.543.012-4.782.069-2.834.129-4.043 1.33-4.172 4.172-.057 1.239-.069 1.618-.069 4.782s.012 3.543.069 4.782c.129 2.841 1.338 4.043 4.172 4.172 1.239.057 1.611.069 4.782.069s3.543-.012 4.782-.069c2.834-.129 4.043-1.33 4.172-4.172.057-1.239.069-1.618.069-4.782s-.012-3.543-.069-4.782c-.129-2.841-1.338-4.043-4.172-4.172-1.239-.057-1.611-.069-4.782-.069zm0 5.838a3.558 3.558 0 1 0 0 7.116 3.558 3.558 0 0 0 0-7.116zm0 5.676a2.118 2.118 0 1 1 0-4.236 2.118 2.118 0 0 1 0 4.236zm6.225-8.212a.84.84 0 1 0 0 1.68.84.84 0 0 0 0-1.68z"/></svg>
+                    </a>
+                    <a href="mailto:edm@educacao.batatais.sp.gov.br" aria-label="Enviar E-mail" title="Enviar E-mail">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </a>
+                </div>
+                <div style="margin-top: 1.25rem;">
+                    <button class="btn-admin-access" id="open-admin-login-btn" title="Área Administrativa de Gestão de Links">⚙️ Gestão de Links (Admin)</button>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="footer-copyright-inner">
+                <span>&copy; <span id="current-year">2026</span> EduMídia — Educação Digital e Midiática • Prefeitura Municipal de Batatais.</span>
+                <span>Site parceiro: <a href="https://www.batatais.sp.gov.br" target="_blank" rel="noopener noreferrer">www.batatais.sp.gov.br</a></span>
             </div>
         </div>
     </footer>
@@ -876,11 +987,64 @@
             </div>
 
             <div class="admin-dashboard-content">
-                <!-- Abas de Navegação (Planejamentos vs Atividades Práticas) -->
+                <!-- Abas de Navegação -->
                 <div class="admin-type-tabs" id="admin-type-tabs">
                     <button type="button" class="admin-tab-btn active" data-type="planejamentos">📚 Planejamentos Anuais</button>
                     <button type="button" class="admin-tab-btn" data-type="atividades">🛠️ Atividades Práticas</button>
+                    <button type="button" class="admin-tab-btn" data-type="portal">🎨 Mostra &amp; Notícias</button>
                 </div>
+
+                <!-- Painel Especial: Gestão da Mostra e Notícias (oculto por padrão) -->
+                <div id="admin-portal-panel" style="display: none;">
+                    <form id="admin-mostra-form" class="admin-card-form" style="margin-bottom: 1.5rem;">
+                        <h3 style="margin-bottom: 0.75rem;">🎨 Link da Mostra de Atividades (Encontro Formativo)</h3>
+                        <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 1rem;">Atualiza automaticamente o botão da seção Mostra de Atividades, o acesso rápido e o Slide 1 do Carrossel.</p>
+                        <div class="admin-form-group admin-full-width">
+                            <label for="admin-mostra-url">URL da Pasta no Google Drive</label>
+                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                <input type="url" id="admin-mostra-url" placeholder="https://drive.google.com/drive/folders/..." style="flex: 1 1 280px;" required>
+                                <button type="submit" class="btn-admin-primary">💾 Salvar Link da Mostra</button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <form id="admin-news-form" class="admin-card-form" style="margin-bottom: 1.5rem;">
+                        <h3 style="margin-bottom: 0.75rem;">📰 Publicar Nova Notícia / Comunicado</h3>
+                        <div class="admin-form-grid">
+                            <div class="admin-form-group">
+                                <label for="admin-news-category">Categoria</label>
+                                <input type="text" id="admin-news-category" placeholder="Ex: Formação, Aviso, Currículo" required>
+                            </div>
+                            <div class="admin-form-group">
+                                <label for="admin-news-date">Data</label>
+                                <input type="text" id="admin-news-date" placeholder="Ex: 08/12/2026" required>
+                            </div>
+                            <div class="admin-form-group admin-full-width">
+                                <label for="admin-news-title">Título da Notícia</label>
+                                <input type="text" id="admin-news-title" placeholder="Digite o título em destaque..." required>
+                            </div>
+                            <div class="admin-form-group admin-full-width">
+                                <label for="admin-news-summary">Resumo</label>
+                                <input type="text" id="admin-news-summary" placeholder="Breve descrição da notícia ou comunicado..." required>
+                            </div>
+                            <div class="admin-form-group admin-full-width">
+                                <label for="admin-news-url">Link de Destino (URL ou âncora ex: #mostra-atividades)</label>
+                                <input type="text" id="admin-news-url" placeholder="https://... ou #planejamentos" required>
+                            </div>
+                        </div>
+                        <div class="admin-form-actions">
+                            <button type="button" class="btn-admin-danger" id="admin-news-reset-btn">🔄 Restaurar Notícias Padrão</button>
+                            <button type="submit" class="btn-admin-primary">➕ Publicar Notícia</button>
+                        </div>
+                    </form>
+
+                    <div class="admin-matrix-card">
+                        <strong style="display: block; margin-bottom: 0.75rem;">📋 Notícias Publicadas no Portal:</strong>
+                        <div id="admin-news-list"></div>
+                    </div>
+                </div>
+
+                <div id="admin-materials-panel">
 
                 <!-- Barra de Progresso do Currículo -->
                 <div class="admin-progress-card">
@@ -981,6 +1145,7 @@
                         <button type="button" class="btn-admin-danger" id="admin-reset-default-btn">🔄 Padrão Original</button>
                     </div>
                 </div>
+                </div><!-- /#admin-materials-panel -->
             </div>
         </div>
     </div>
@@ -1057,6 +1222,18 @@
     <a href="#" class="back-to-top" id="back-to-top" aria-label="Voltar ao topo da página">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
     </a>
+
+    <!-- Widget Oficial VLibras (Acessibilidade em Libras) -->
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        if (window.VLibras) { new window.VLibras.Widget('https://vlibras.gov.br/app'); }
+    </script>
 
     <!-- Link para o arquivo JavaScript -->
     <script src="script.js" defer></script>

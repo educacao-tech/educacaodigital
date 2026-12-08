@@ -768,6 +768,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 typeTabsContainer.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 currentAdminType = btn.getAttribute('data-type');
+                const materialsPanel = document.getElementById('admin-materials-panel');
+                const portalPanel = document.getElementById('admin-portal-panel');
+
+                if (currentAdminType === 'portal') {
+                    if (materialsPanel) materialsPanel.style.display = 'none';
+                    if (portalPanel) portalPanel.style.display = 'block';
+                    if (typeof renderAdminPortalPanel === 'function') renderAdminPortalPanel();
+                    return;
+                } else {
+                    if (materialsPanel) materialsPanel.style.display = 'block';
+                    if (portalPanel) portalPanel.style.display = 'none';
+                }
 
                 const formTitle = document.getElementById('admin-form-title');
                 if (formTitle) {
@@ -1360,97 +1372,59 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // Busca Rápida de Habilidades BNCC Computação
+    // Busca Rápida de Habilidades BNCC Computação (1º ao 5º Ano Completo)
     // ==========================================
     const bnccHabilidadesData = [
-        {
-            codigo: 'EF01CO01',
-            ano: '1º Ano',
-            eixo: 'Mundo Digital',
-            icone: '💻',
-            descricao: 'Reconhecer que os computadores e dispositivos digitais são ferramentas construídas pelos seres humanos para realizar tarefas no cotidiano.',
-            exemplo: 'Identificação de artefatos tecnológicos na escola e em casa (tablets, celulares, computadores).'
-        },
-        {
-            codigo: 'EF01CO02',
-            ano: '1º Ano',
-            eixo: 'Pensamento Computacional',
-            icone: '🧩',
-            descricao: 'Identificar a presença de instruções sequenciais e rotinas organizadas em tarefas diárias.',
-            exemplo: 'Brincadeiras de seguir passos: lavar as mãos, receita simples, brincadeira do "Siga o Mestre".'
-        },
-        {
-            codigo: 'EF02CO01',
-            ano: '2º Ano',
-            eixo: 'Pensamento Computacional',
-            icone: '🤖',
-            descricao: 'Decompor um problema simples em pequenas etapas ou instruções ordenadas (algoritmos básicos).',
-            exemplo: 'Criação de mapa de passos no chão com flechas (computação desplugada).'
-        },
-        {
-            codigo: 'EF02CO02',
-            ano: '2º Ano',
-            eixo: 'Cultura Digital',
-            icone: '🔑',
-            descricao: 'Compreender a importância da privacidade, segurança de senhas e uso responsável da internet.',
-            exemplo: 'Discussão sobre não compartilhar senhas e fotos pessoais com desconhecidos.'
-        },
-        {
-            codigo: 'EF03CO01',
-            ano: '3º Ano',
-            eixo: 'Pensamento Computacional',
-            icone: '🔍',
-            descricao: 'Testar, identificar e corrigir erros (depurar) em sequências de instruções e códigos lógicos.',
-            exemplo: 'Encontrar a etapa errada em um caminho de labirinto ou robô de papel.'
-        },
-        {
-            codigo: 'EF03CO02',
-            ano: '3º Ano',
-            eixo: 'Mundo Digital',
-            icone: '🎬',
-            descricao: 'Reconhecer diferentes formatos de mídia (texto, imagem, áudio, vídeo) e como a informação é armazenada e transmitida.',
-            exemplo: 'Comparar um texto lido com uma gravação de áudio ou vídeo sobre o mesmo tema.'
-        },
-        {
-            codigo: 'EF04CO01',
-            ano: '4º Ano',
-            eixo: 'Pensamento Computacional',
-            icone: '🔄',
-            descricao: 'Utilizar estruturas de repetição (loops) para simplificar e otimizar algoritmos.',
-            exemplo: 'Usar a instrução "Repita 4 vezes: Siga em frente" em vez de escrever a mesma linha 4 vezes.'
-        },
-        {
-            codigo: 'EF04CO02',
-            ano: '4º Ano',
-            eixo: 'Cultura Digital',
-            icone: '🛡️',
-            descricao: 'Analisar criticamente fontes de informação na internet, identificando fake news e respeitando os direitos autorais.',
-            exemplo: 'Oficina de checagem de fatos: comparar duas notícias e identificar a fonte original.'
-        },
-        {
-            codigo: 'EF05CO01',
-            ano: '5º Ano',
-            eixo: 'Pensamento Computacional',
-            icone: '⚙️',
-            descricao: 'Desenvolver programas e jogos interativos simples utilizando variáveis e condições (Se... Então).',
-            exemplo: 'Criação de um pequeno jogo no Scratch ou blocos de código com pontuação.'
-        },
-        {
-            codigo: 'EF05CO02',
-            ano: '5º Ano',
-            eixo: 'Mundo Digital',
-            icone: '🌐',
-            descricao: 'Compreender o conceito de rede de computadores, como a internet conecta pessoas e o impacto social das tecnologias.',
-            exemplo: 'Desenho de rede conectando computadores em uma sala até um servidor central.'
-        },
-        {
-            codigo: 'EF05CO03',
-            ano: '5º Ano',
-            eixo: 'Cultura Digital',
-            icone: '🤖',
-            descricao: 'Debater os impactos da Inteligência Artificial, automação e ética no uso de ferramentas tecnológicas.',
-            exemplo: 'Discussão orientada sobre ferramentas de IA, robótica e privacidade de dados.'
-        }
+        // 1º ANO (EF01CO01 - EF01CO07)
+        { codigo: 'EF01CO01', ano: '1º Ano', eixo: 'Pensamento Computacional', icone: '🧩', descricao: 'Organizar objetos físicos ou digitais considerando diferentes características para esta organização, explicitando semelhanças (padrões) e diferenças.', exemplo: 'Classificar blocos lógicos, figuras ou ícones por cor, forma ou tamanho.' },
+        { codigo: 'EF01CO02', ano: '1º Ano', eixo: 'Pensamento Computacional', icone: '📋', descricao: 'Identificar e seguir sequências de passos aplicados no dia a dia para resolver problemas.', exemplo: 'Ordenar cartões com os passos de escovar os dentes ou seguir uma receita simples.' },
+        { codigo: 'EF01CO03', ano: '1º Ano', eixo: 'Pensamento Computacional', icone: '🤖', descricao: 'Reorganizar e criar sequências de passos em meios físicos ou digitais, relacionando essas sequências à palavra "Algoritmos".', exemplo: 'Criar um trajeto no chão da sala com setas para guiar um colega até o destino.' },
+        { codigo: 'EF01CO04', ano: '1º Ano', eixo: 'Mundo Digital', icone: '💾', descricao: 'Reconhecer o que é a informação, que ela pode ser armazenada, transmitida como mensagem por diversos meios e descrita em várias linguagens.', exemplo: 'Comparar um recado falado, escrito no papel e enviado por áudio ou imagem.' },
+        { codigo: 'EF01CO05', ano: '1º Ano', eixo: 'Mundo Digital', icone: '💻', descricao: 'Representar informação usando diferentes codificações.', exemplo: 'Usar símbolos, cores ou desenhos para representar o clima do dia ou emoções.' },
+        { codigo: 'EF01CO06', ano: '1º Ano', eixo: 'Cultura Digital', icone: '📱', descricao: 'Reconhecer e explorar artefatos computacionais voltados a atender necessidades pessoais ou coletivas.', exemplo: 'Identificar tablets, computadores, lousas digitais e sensores no ambiente escolar.' },
+        { codigo: 'EF01CO07', ano: '1º Ano', eixo: 'Cultura Digital', icone: '🛡️', descricao: 'Conhecer as possibilidades de uso seguro das tecnologias computacionais para proteção dos dados pessoais e para garantir a própria segurança.', exemplo: 'Roda de conversa sobre pedir ajuda a um adulto antes de clicar em links ou baixar jogos.' },
+
+        // 2º ANO (EF02CO01 - EF02CO06)
+        { codigo: 'EF02CO01', ano: '2º Ano', eixo: 'Pensamento Computacional', icone: '🧩', descricao: 'Criar e comparar modelos (representações) de objetos, identificando padrões e atributos essenciais.', exemplo: 'Desenhar o mapa da sala de aula destacando apenas os elementos essenciais.' },
+        { codigo: 'EF02CO02', ano: '2º Ano', eixo: 'Pensamento Computacional', icone: '🔄', descricao: 'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, construídos como sequências com repetições simples.', exemplo: 'Usar setas com indicação "3x para frente" em um tabuleiro desplugado.' },
+        { codigo: 'EF02CO03', ano: '2º Ano', eixo: 'Mundo Digital', icone: '🖥️', descricao: 'Identificar que máquinas diferentes executam conjuntos próprios de instruções e que podem ser usadas para definir algoritmos.', exemplo: 'Comparar comandos de um robô de brinquedo com os de um aplicativo de desenho.' },
+        { codigo: 'EF02CO04', ano: '2º Ano', eixo: 'Mundo Digital', icone: '⚙️', descricao: 'Diferenciar componentes físicos (hardware) e programas que fornecem as instruções (software) para o hardware.', exemplo: 'Jogo de associação: teclado/mouse/tela (hardware) vs editor de texto/jogos (software).' },
+        { codigo: 'EF02CO05', ano: '2º Ano', eixo: 'Cultura Digital', icone: '🌐', descricao: 'Reconhecer as características e usos das tecnologias computacionais no cotidiano dentro e fora da escola.', exemplo: 'Mapear tecnologias usadas na padaria, no hospital, em casa e na escola.' },
+        { codigo: 'EF02CO06', ano: '2º Ano', eixo: 'Cultura Digital', icone: '🔑', descricao: 'Analisar os diferentes usos da tecnologia, identificando os impactos na saúde e nas relações pessoais e sociais.', exemplo: 'Combinar hábitos saudáveis de tempo de tela e respeito nas interações digitais.' },
+
+        // 3º ANO (EF03CO01 - EF03CO09)
+        { codigo: 'EF03CO01', ano: '3º Ano', eixo: 'Pensamento Computacional', icone: '⚖️', descricao: 'Associar os valores "verdadeiro" e "falso" a sentenças lógicas que dizem respeito a situações do dia a dia, fazendo uso de termos que indicam negação.', exemplo: 'Jogo de cartas lógicas: "O animal NÃO tem asas" -> Verdadeiro ou Falso.' },
+        { codigo: 'EF03CO02', ano: '3º Ano', eixo: 'Pensamento Computacional', icone: '🔀', descricao: 'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências e repetições simples com condição.', exemplo: 'Algoritmo no pátio: "Enquanto não chegar na linha, dê um passo à frente".' },
+        { codigo: 'EF03CO03', ano: '3º Ano', eixo: 'Pensamento Computacional', icone: '🔍', descricao: 'Aplicar a estratégia de decomposição para resolver problemas complexos, dividindo esse problema em partes menores, resolvendo-as e combinando suas soluções.', exemplo: 'Planejar uma festa da turma dividindo em tarefas menores: convite, música, decoração.' },
+        { codigo: 'EF03CO04', ano: '3º Ano', eixo: 'Mundo Digital', icone: '🖼️', descricao: 'Relacionar o conceito de informação com o de dado.', exemplo: 'Mostrar como números isolados (dados) viram placar ou temperatura (informação).' },
+        { codigo: 'EF03CO05', ano: '3º Ano', eixo: 'Mundo Digital', icone: '🎬', descricao: 'Compreender que dados são estruturados em formatos específicos dependendo da informação armazenada.', exemplo: 'Identificar extensões e formatos: texto (.doc), imagem (.jpg), áudio (.mp3) e vídeo (.mp4).' },
+        { codigo: 'EF03CO06', ano: '3º Ano', eixo: 'Mundo Digital', icone: '🖱️', descricao: 'Reconhecer que, para um computador realizar tarefas, ele se comunica com o mundo exterior com o uso de interfaces físicas (dispositivos de entrada e saída).', exemplo: 'Classificar microfone e teclado (entrada) versus caixa de som e monitor (saída).' },
+        { codigo: 'EF03CO07', ano: '3º Ano', eixo: 'Cultura Digital', icone: '🔎', descricao: 'Utilizar diferentes navegadores e ferramentas de busca para pesquisar e acessar informações.', exemplo: 'Realizar pesquisa guiada na internet usando palavras-chave precisas.' },
+        { codigo: 'EF03CO08', ano: '3º Ano', eixo: 'Cultura Digital', icone: '🎨', descricao: 'Usar ferramentas computacionais em situações didáticas para se expressar em diferentes formatos digitais.', exemplo: 'Criar um cartaz digital ou história em quadrinhos ilustrada sobre um tema estudado.' },
+        { codigo: 'EF03CO09', ano: '3º Ano', eixo: 'Cultura Digital', icone: '🤝', descricao: 'Reconhecer o potencial impacto do compartilhamento de informações pessoais ou de seus pares em ambiente virtual.', exemplo: 'Debate sobre pedir autorização antes de publicar fotos de colegas.' },
+
+        // 4º ANO (EF04CO01 - EF04CO08)
+        { codigo: 'EF04CO01', ano: '4º Ano', eixo: 'Pensamento Computacional', icone: '📊', descricao: 'Reconhecer objetos do mundo real e/ou digital que podem ser representados através de matrizes que estabelecem uma organização na qual cada componente está em uma posição definida por coordenadas.', exemplo: 'Jogo de Batalha Naval ou desenho em malha quadriculada (pixel art) por coordenadas.' },
+        { codigo: 'EF04CO02', ano: '4º Ano', eixo: 'Pensamento Computacional', icone: '📝', descricao: 'Reconhecer objetos do mundo real e/ou digital que podem ser representados através de registros que estabelecem uma organização na qual cada componente é identificado por um nome.', exemplo: 'Criar fichas de catálogo de livros ou animais com campos (Nome, Habitat, Peso).' },
+        { codigo: 'EF04CO03', ano: '4º Ano', eixo: 'Pensamento Computacional', icone: '🔄', descricao: 'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências e repetições simples e aninhadas.', exemplo: 'Programar em blocos um personagem para desenhar vários quadrados usando laços.' },
+        { codigo: 'EF04CO04', ano: '4º Ano', eixo: 'Mundo Digital', icone: '🔢', descricao: 'Entender que para guardar, manipular e transmitir dados deve-se codificá-los de alguma forma que seja compreendida pela máquina (formato digital).', exemplo: 'Atividade desplugada de código binário com cartões de pontos (0 e 1).' },
+        { codigo: 'EF04CO05', ano: '4º Ano', eixo: 'Mundo Digital', icone: '✉️', descricao: 'Codificar diferentes informações para representação em computador (binária, ASCII, RGB etc.).', exemplo: 'Escrever as iniciais do próprio nome usando uma tabela simplificada de códigos.' },
+        { codigo: 'EF04CO06', ano: '4º Ano', eixo: 'Cultura Digital', icone: '🛠️', descricao: 'Usar diferentes ferramentas computacionais para criação de conteúdo (textos, apresentações, vídeos etc.).', exemplo: 'Produzir uma apresentação de slides em grupo sobre a história de Batatais.' },
+        { codigo: 'EF04CO07', ano: '4º Ano', eixo: 'Cultura Digital', icone: '💬', descricao: 'Demonstrar postura ética nas atividades de coleta, transferência, guarda e uso de dados.', exemplo: 'Citar a fonte das imagens e textos usados em trabalhos escolares.' },
+        { codigo: 'EF04CO08', ano: '4º Ano', eixo: 'Cultura Digital', icone: '🛡️', descricao: 'Reconhecer a importância de verificar a confiabilidade das fontes de informações obtidas na Internet.', exemplo: 'Oficina de checagem de fatos comparando manchetes verdadeiras e fake news.' },
+
+        // 5º ANO (EF05CO01 - EF05CO11)
+        { codigo: 'EF05CO01', ano: '5º Ano', eixo: 'Pensamento Computacional', icone: '📑', descricao: 'Reconhecer objetos do mundo real e/ou digital que podem ser representados através de listas que estabelecem uma organização na qual há um número variável de itens dispostos em sequência.', exemplo: 'Organizar listas de tarefas, playlists ou filas de atendimento em algoritmos.' },
+        { codigo: 'EF05CO02', ano: '5º Ano', eixo: 'Pensamento Computacional', icone: '🕸️', descricao: 'Reconhecer objetos do mundo real e digital que podem ser representados através de grafos que estabelecem uma organização com uma quantidade variável de vértices conectados por arestas.', exemplo: 'Desenhar o mapa de conexões entre bairros, escolas ou redes de amizades.' },
+        { codigo: 'EF05CO03', ano: '5º Ano', eixo: 'Pensamento Computacional', icone: '🧠', descricao: 'Realizar operações de negação, conjunção e disjunção sobre sentenças lógicas e valores "verdadeiro" e "falso".', exemplo: 'Usar condições compostas com "E" e "OU" em jogos de lógica ou Scratch.' },
+        { codigo: 'EF05CO04', ano: '5º Ano', eixo: 'Pensamento Computacional', icone: '⚙️', descricao: 'Criar e simular algoritmos representados em linguagem oral, escrita ou pictográfica, que incluam sequências, repetições e seleções condicionais para resolver problemas de forma independente e em colaboração.', exemplo: 'Desenvolver um quiz ou jogo interativo no Scratch usando blocos "Se... Então... Senão".' },
+        { codigo: 'EF05CO05', ano: '5º Ano', eixo: 'Mundo Digital', icone: '💾', descricao: 'Identificar os componentes principais de um computador (dispositivos de entrada/saída, processadores e armazenamento).', exemplo: 'Montar um diagrama explicando o papel da CPU, memória RAM, HD/SSD e periféricos.' },
+        { codigo: 'EF05CO06', ano: '5º Ano', eixo: 'Mundo Digital', icone: '📂', descricao: 'Reconhecer que os dados podem ser armazenados em diferentes dispositivos locais ou remotos (nuvem).', exemplo: 'Comparar salvar um trabalho no pendrive versus no Google Drive.' },
+        { codigo: 'EF05CO07', ano: '5º Ano', eixo: 'Mundo Digital', icone: '🌐', descricao: 'Reconhecer a necessidade de um sistema operacional para gerenciar recursos de hardware e executar programas.', exemplo: 'Identificar sistemas como Windows, Android, Linux e ChromeOS nos dispositivos da escola.' },
+        { codigo: 'EF05CO08', ano: '5º Ano', eixo: 'Cultura Digital', icone: '🔎', descricao: 'Acessar as informações na Internet de forma crítica para distinguir os conteúdos confiáveis de não confiáveis.', exemplo: 'Analisar URLs, datas, autoria e evidências antes de compartilhar uma notícia.' },
+        { codigo: 'EF05CO09', ano: '5º Ano', eixo: 'Cultura Digital', icone: '🤝', descricao: 'Usar a Internet de acordo com o comportamento ético e responsável, respeitando direitos autorais e privacidade.', exemplo: 'Construir um código de ética digital da turma contra o cyberbullying.' },
+        { codigo: 'EF05CO10', ano: '5º Ano', eixo: 'Cultura Digital', icone: '⚖️', descricao: 'Expressar-se crítica e criativamente na compreensão das mudanças tecnológicas no mundo do trabalho e sobre a evolução da sociedade.', exemplo: 'Debate sobre profissões do futuro, automação e uso ético da Inteligência Artificial.' },
+        { codigo: 'EF05CO11', ano: '5º Ano', eixo: 'Cultura Digital', icone: '🔐', descricao: 'Identificar a adequação de diferentes tecnologias computacionais na resolução de problemas, considerando privacidade e proteção de dados (LGPD).', exemplo: 'Analisar quais dados um aplicativo pede e por que devemos proteger dados pessoais.' }
     ];
 
     const bnccSearchInput = document.getElementById('bncc-search-input');
@@ -1484,6 +1458,10 @@ document.addEventListener('DOMContentLoaded', () => {
             return inCodigo || inAno || inEixo || inDesc || inEx;
         });
 
+        const bnccCountTotal = document.getElementById('bncc-count-total');
+        if (bnccCountTotal) {
+            bnccCountTotal.textContent = bnccHabilidadesData.length;
+        }
         if (bnccCountVisible) {
             bnccCountVisible.textContent = filtered.length;
         }
@@ -1514,9 +1492,12 @@ document.addEventListener('DOMContentLoaded', () => {
                         <strong>💡 Exemplo prático:</strong> ${item.exemplo}
                     </div>
                 </div>
-                <div class="bncc-card-footer">
-                    <button type="button" class="btn-copy-code" data-code="${item.codigo}" title="Copiar código da habilidade">
-                        📋 Copiar Código
+                <div class="bncc-card-footer" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-copy-code" data-copy-text="${item.codigo}" title="Copiar apenas o código">
+                        📋 Código
+                    </button>
+                    <button type="button" class="btn-copy-code btn-copy-full" data-copy-text="${item.codigo} - ${item.descricao.replace(/"/g, '&quot;')}" title="Copiar código e descrição completa para o plano de aula">
+                        📝 Copiar Habilidade
                     </button>
                 </div>
             </div>
@@ -1524,21 +1505,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
         bnccCardsGrid.querySelectorAll('.btn-copy-code').forEach(btn => {
             btn.addEventListener('click', (e) => {
-                const code = e.currentTarget.getAttribute('data-code');
-                if (code) {
-                    navigator.clipboard.writeText(code).then(() => {
-                        const originalText = e.currentTarget.innerHTML;
-                        e.currentTarget.innerHTML = '✅ Copiado!';
-                        e.currentTarget.style.background = '#10b981';
-                        e.currentTarget.style.color = '#ffffff';
-                        setTimeout(() => {
-                            e.currentTarget.innerHTML = originalText;
-                            e.currentTarget.style.background = '';
-                            e.currentTarget.style.color = '';
-                        }, 1800);
-                    }).catch(err => {
-                        alert(`Código ${code} pronto para copiar!`);
-                    });
+                const buttonEl = e.currentTarget;
+                const copyText = buttonEl.getAttribute('data-copy-text');
+                if (copyText) {
+                    copyToClipboard(copyText, 'Habilidade copiada para o plano de aula!');
+                    const originalText = buttonEl.innerHTML;
+                    buttonEl.innerHTML = '✅ Copiado!';
+                    buttonEl.style.background = '#16a34a';
+                    buttonEl.style.color = '#ffffff';
+                    setTimeout(() => {
+                        buttonEl.innerHTML = originalText;
+                        buttonEl.style.background = '';
+                        buttonEl.style.color = '';
+                    }, 1800);
                 }
             });
         });
@@ -1717,6 +1696,290 @@ document.addEventListener('DOMContentLoaded', () => {
         // Inicia o carrossel
         updateCarousel(0);
         startAutoplay();
+    }
+
+
+    // ==========================================
+    // 1. BARRA DE ACESSIBILIDADE (A-, A, A+, ALTO CONTRASTE)
+    // ==========================================
+    const a11yDec = document.getElementById('a11y-font-dec');
+    const a11yReset = document.getElementById('a11y-font-reset');
+    const a11yInc = document.getElementById('a11y-font-inc');
+    const a11yContrast = document.getElementById('a11y-contrast-toggle');
+
+    let currentFontScale = parseInt(localStorage.getItem('edumidia_font_scale') || '100', 10);
+    const applyFontScale = (scale) => {
+        currentFontScale = Math.min(125, Math.max(85, scale));
+        document.documentElement.style.fontSize = currentFontScale + '%';
+        localStorage.setItem('edumidia_font_scale', String(currentFontScale));
+    };
+    if (currentFontScale !== 100) applyFontScale(currentFontScale);
+
+    if (a11yDec) a11yDec.addEventListener('click', () => { applyFontScale(currentFontScale - 5); showToast(`Fonte ajustada para ${currentFontScale}%`, '🔡'); });
+    if (a11yReset) a11yReset.addEventListener('click', () => { applyFontScale(100); showToast('Tamanho padrão da fonte restaurado (100%)', '🔡'); });
+    if (a11yInc) a11yInc.addEventListener('click', () => { applyFontScale(currentFontScale + 5); showToast(`Fonte ajustada para ${currentFontScale}%`, '🔠'); });
+
+    const applyHighContrast = (enabled) => {
+        if (enabled) {
+            document.documentElement.setAttribute('data-contrast', 'high');
+            if (a11yContrast) {
+                a11yContrast.setAttribute('aria-pressed', 'true');
+                a11yContrast.classList.add('active');
+            }
+        } else {
+            document.documentElement.removeAttribute('data-contrast');
+            if (a11yContrast) {
+                a11yContrast.setAttribute('aria-pressed', 'false');
+                a11yContrast.classList.remove('active');
+            }
+        }
+        localStorage.setItem('edumidia_high_contrast', enabled ? '1' : '0');
+    };
+    if (localStorage.getItem('edumidia_high_contrast') === '1') applyHighContrast(true);
+
+    if (a11yContrast) {
+        a11yContrast.addEventListener('click', () => {
+            const isHigh = document.documentElement.getAttribute('data-contrast') === 'high';
+            applyHighContrast(!isHigh);
+            showToast(!isHigh ? 'Modo Alto Contraste ativado' : 'Modo Alto Contraste desativado', '◐');
+        });
+    }
+
+    // ==========================================
+    // 2. FILTRO RÁPIDO POR BIMESTRE (PLANEJAMENTOS E ATIVIDADES)
+    // ==========================================
+    document.querySelectorAll('.bimestre-filter-bar').forEach(bar => {
+        const targetId = bar.getAttribute('data-target-section');
+        const targetSection = document.getElementById(targetId);
+        if (!targetSection) return;
+
+        bar.querySelectorAll('.bimestre-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                bar.querySelectorAll('.bimestre-filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const selectedBim = btn.getAttribute('data-bimestre');
+                const items = targetSection.querySelectorAll('.accordion-item');
+
+                items.forEach(item => {
+                    const content = item.querySelector('.accordion-content');
+                    const groups = content ? content.querySelectorAll('.bimestre-group, > a.btn-bimestre') : [];
+
+                    if (selectedBim === 'all') {
+                        groups.forEach(el => { el.style.display = ''; });
+                        item.removeAttribute('open');
+                        item.classList.remove('is-open');
+                        if (content) content.style.maxHeight = '0px';
+                    } else {
+                        let idx = 0;
+                        groups.forEach(el => {
+                            idx++;
+                            const text = el.textContent || '';
+                            const matches = text.includes(`${selectedBim}º Bimestre`) || idx === parseInt(selectedBim, 10);
+                            el.style.display = matches ? '' : 'none';
+                        });
+                        item.setAttribute('open', '');
+                        item.classList.add('is-open');
+                        if (content) content.style.maxHeight = 'none';
+                    }
+                });
+            });
+        });
+    });
+
+    // ==========================================
+    // 3. ÚLTIMAS NOTÍCIAS E COMUNICADOS + GESTÃO ADMIN (MOSTRA & NOTÍCIAS)
+    // ==========================================
+    const DEFAULT_MOSTRA_URL = 'https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing';
+    const DEFAULT_NEWS = [
+        {
+            id: 'n-1',
+            categoria: 'Formação Continuada',
+            data: '08/12/2026',
+            titulo: 'Mostra de Atividades do Encontro Formativo já está disponível no portal',
+            resumo: 'Educadores da rede municipal de Batatais já podem consultar os registros, dinâmicas e produções compartilhadas nos encontros de Educação Digital e Midiática.',
+            url: DEFAULT_MOSTRA_URL,
+            cta: 'Acessar Mostra'
+        },
+        {
+            id: 'n-2',
+            categoria: 'Currículo 2026',
+            data: '04/11/2026',
+            titulo: 'Planejamentos do 1º ao 3º Bimestre liberados para todas as turmas do EF1',
+            resumo: 'Roteiros pedagógicos alinhados à BNCC Computação disponíveis para download e cópia rápida por ano e bimestre.',
+            url: '#planejamentos',
+            cta: 'Ver Planejamentos'
+        },
+        {
+            id: 'n-3',
+            categoria: 'BNCC Computação',
+            data: '27/10/2026',
+            titulo: 'Banco completo de habilidades BNCC Computação (1º ao 5º Ano) no ar',
+            resumo: 'Pesquise por código, eixo ou palavra-chave e copie a descrição completa diretamente para o seu plano de aula.',
+            url: '#busca-bncc',
+            cta: 'Explorar BNCC'
+        },
+        {
+            id: 'n-4',
+            categoria: 'Materiais Didáticos',
+            data: '15/10/2026',
+            titulo: 'Acervo de Livros Didáticos e Guia Oficial do Currículo EF1',
+            resumo: 'Consulte a pasta oficial com coleções didáticas e o documento orientador de Educação Digital para os Anos Iniciais.',
+            url: 'https://drive.google.com/drive/folders/177WODrM4SrMP3Hjqtmz4akIFkQHRS0rB?usp=sharing',
+            cta: 'Abrir Acervo'
+        },
+        {
+            id: 'n-5',
+            categoria: 'Atividades Práticas',
+            data: '02/10/2026',
+            titulo: 'Novas atividades práticas e desplugadas para o 3º Bimestre',
+            resumo: 'Sugestões prontas para sala de aula e laboratório de informática voltadas ao Pensamento Computacional.',
+            url: '#atividades',
+            cta: 'Ver Atividades'
+        },
+        {
+            id: 'n-6',
+            categoria: 'Comunidade',
+            data: '20/09/2026',
+            titulo: 'Acompanhe os projetos das escolas municipais no @educacaodig',
+            resumo: 'Bastidores das oficinas, robótica, atividades desplugadas e comunicados oficiais no Instagram da Educação Digital.',
+            url: 'https://www.instagram.com/educacaodig/',
+            cta: 'Seguir Perfil'
+        }
+    ];
+
+    const getStoredMostraUrl = () => localStorage.getItem('edumidia_mostra_url') || DEFAULT_MOSTRA_URL;
+    const applyMostraUrl = (url) => {
+        const finalUrl = url || DEFAULT_MOSTRA_URL;
+        document.querySelectorAll('[data-mostra-link="true"]').forEach(link => {
+            link.setAttribute('href', finalUrl);
+        });
+    };
+    applyMostraUrl(getStoredMostraUrl());
+
+    const getStoredNews = () => {
+        const raw = localStorage.getItem('edumidia_news');
+        if (!raw) return DEFAULT_NEWS;
+        try {
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_NEWS;
+        } catch (e) {
+            return DEFAULT_NEWS;
+        }
+    };
+    const saveStoredNews = (list) => {
+        localStorage.setItem('edumidia_news', JSON.stringify(list));
+        renderNewsSection();
+    };
+
+    const renderNewsSection = () => {
+        const grid = document.getElementById('news-editorial-grid');
+        if (!grid) return;
+        const newsList = getStoredNews();
+
+        grid.innerHTML = newsList.map((item, idx) => {
+            const isExternal = item.url.startsWith('http');
+            const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
+            const featuredClass = idx === 0 ? ' news-card-featured' : '';
+            return `
+                <article class="news-card${featuredClass}">
+                    <div class="news-card-meta">
+                        <span class="news-category">${item.categoria}</span>
+                        <span class="news-date">${item.data}</span>
+                    </div>
+                    <h3 class="news-title">${item.titulo}</h3>
+                    <p class="news-summary">${item.resumo}</p>
+                    <a href="${item.url}"${targetAttr} class="news-link">
+                        ${item.cta || 'Leia mais'} →
+                    </a>
+                </article>
+            `;
+        }).join('');
+    };
+    renderNewsSection();
+
+    // Painel Admin: Aba Mostra & Notícias
+    window.renderAdminPortalPanel = () => {
+        const mostraInput = document.getElementById('admin-mostra-url');
+        if (mostraInput) mostraInput.value = getStoredMostraUrl();
+
+        const listEl = document.getElementById('admin-news-list');
+        if (!listEl) return;
+        const newsList = getStoredNews();
+        listEl.innerHTML = newsList.map(item => `
+            <div class="admin-news-row">
+                <div>
+                    <span class="news-category" style="margin-right: 0.4rem;">${item.categoria}</span>
+                    <small style="opacity: 0.7;">${item.data}</small>
+                    <div style="font-weight: 700; margin-top: 0.2rem;">${item.titulo}</div>
+                </div>
+                <button type="button" class="btn-admin-danger admin-delete-news-btn" data-id="${item.id}" style="padding: 0.35rem 0.7rem; font-size: 0.78rem;">Remover</button>
+            </div>
+        `).join('');
+
+        listEl.querySelectorAll('.admin-delete-news-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-id');
+                const updated = getStoredNews().filter(n => n.id !== id);
+                saveStoredNews(updated.length > 0 ? updated : DEFAULT_NEWS);
+                window.renderAdminPortalPanel();
+                showToast('Notícia removida do portal.', '🗑️');
+            });
+        });
+    };
+
+    const mostraForm = document.getElementById('admin-mostra-form');
+    if (mostraForm) {
+        mostraForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('admin-mostra-url');
+            const url = input ? input.value.trim() : '';
+            if (url) {
+                localStorage.setItem('edumidia_mostra_url', url);
+                applyMostraUrl(url);
+                showToast('Link da Mostra de Atividades atualizado em todo o portal!', '🎨');
+            }
+        });
+    }
+
+    const newsForm = document.getElementById('admin-news-form');
+    if (newsForm) {
+        newsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const categoria = document.getElementById('admin-news-category').value.trim();
+            const data = document.getElementById('admin-news-date').value.trim();
+            const titulo = document.getElementById('admin-news-title').value.trim();
+            const resumo = document.getElementById('admin-news-summary').value.trim();
+            const url = document.getElementById('admin-news-url').value.trim();
+            if (!titulo || !url) return;
+
+            const current = getStoredNews();
+            current.unshift({
+                id: 'n-' + Date.now(),
+                categoria: categoria || 'Comunicado',
+                data: data || new Date().toLocaleDateString('pt-BR'),
+                titulo,
+                resumo,
+                url,
+                cta: 'Leia mais'
+            });
+            saveStoredNews(current);
+            newsForm.reset();
+            window.renderAdminPortalPanel();
+            showToast('Nova notícia publicada no portal!', '📰');
+        });
+    }
+
+    const newsResetBtn = document.getElementById('admin-news-reset-btn');
+    if (newsResetBtn) {
+        newsResetBtn.addEventListener('click', () => {
+            if (confirm('Deseja restaurar as notícias padrão do portal?')) {
+                localStorage.removeItem('edumidia_news');
+                renderNewsSection();
+                window.renderAdminPortalPanel();
+                showToast('Notícias padrão restauradas!', '🔄');
+            }
+        });
     }
 
 });
