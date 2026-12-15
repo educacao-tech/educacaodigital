@@ -50,6 +50,8 @@
     </script>
 </head>
 <body>
+    <!-- Barra de Progresso de Leitura -->
+    <div class="reading-progress-track" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
 
     <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
 
@@ -704,6 +706,14 @@
             </div>
         </div>
 
+        <div class="bncc-plan-builder-bar is-hidden" id="bncc-plan-builder-bar" role="region" aria-label="Montador de Plano de Aula">
+            <span class="bncc-plan-summary">📝 <strong id="bncc-plan-selected-count">0</strong> habilidade(s) selecionada(s) para o plano</span>
+            <div class="bncc-plan-actions">
+                <button type="button" class="btn-plan-primary" id="bncc-open-plan-btn">Montar Plano de Aula</button>
+                <button type="button" class="btn-plan-clear" id="bncc-clear-plan-btn">Limpar</button>
+            </div>
+        </div>
+
         <div class="bncc-cards-grid" id="bncc-cards-grid">
             <!-- Renderizado dinamicamente via script.js -->
         </div>
@@ -836,6 +846,18 @@
                 <p>Integração transversal da educação digital, focando em projetos de vida, autonomia e cidadania digital plena.</p>
             </div>
         </div>
+    </section>
+
+    <!-- Glossário Interativo de Educação Digital e Midiática -->
+    <section id="glossario" class="section bg-light">
+        <h2 class="section-title">Glossário de Educação Digital e Midiática</h2>
+        <div class="section-intro">
+            <p>Consulta rápida dos principais conceitos da BNCC Computação e da Educação Midiática usados no planejamento escolar.</p>
+        </div>
+        <div class="glossary-search-box">
+            <input type="search" id="glossary-search-input" class="glossary-search-input" placeholder="Buscar termo (ex: Algoritmo, Desplugada, ECA Digital, LGPD)..." aria-label="Buscar no glossário de Educação Digital">
+        </div>
+        <div class="glossary-grid" id="glossary-grid"></div>
     </section>
 
     <!-- Inclusão e Cidadania -->
@@ -976,6 +998,40 @@
             </div>
         </div>
     </footer>
+
+    <!-- Modal Montador Rápido de Plano de Aula -->
+    <div class="admin-modal-overlay" id="lesson-plan-modal" role="dialog" aria-modal="true" aria-labelledby="lesson-plan-title" aria-hidden="true">
+        <div class="admin-modal-box modal-box-lg">
+            <button type="button" class="admin-modal-close" id="lesson-plan-close" aria-label="Fechar montador de plano de aula">&times;</button>
+            <h3 id="lesson-plan-title" class="mb-3">📝 Montador Rápido de Plano de Aula (BNCC)</h3>
+            <p class="modal-desc">Personalize os dados da sua turma e copie o roteiro pronto para o Google Docs, Word ou impressão.</p>
+            <div class="admin-form-grid mb-4">
+                <div class="admin-form-group">
+                    <label for="plan-school-input">Escola / EMEB</label>
+                    <input type="text" id="plan-school-input" placeholder="Ex: EMEB Prof. ...">
+                </div>
+                <div class="admin-form-group">
+                    <label for="plan-bimestre-select">Bimestre</label>
+                    <select id="plan-bimestre-select">
+                        <option value="1º Bimestre">1º Bimestre</option>
+                        <option value="2º Bimestre">2º Bimestre</option>
+                        <option value="3º Bimestre">3º Bimestre</option>
+                        <option value="4º Bimestre">4º Bimestre</option>
+                    </select>
+                </div>
+                <div class="admin-form-group admin-full-width">
+                    <label for="plan-topic-input">Tema / Título da Aula</label>
+                    <input type="text" id="plan-topic-input" placeholder="Ex: Algoritmos desplugados no pátio">
+                </div>
+            </div>
+            <textarea id="lesson-plan-preview" class="code-textarea" aria-label="Pré-visualização do Plano de Aula"></textarea>
+            <div class="modal-actions-end">
+                <button type="button" class="btn-admin-cancel" id="lesson-plan-cancel-btn">Fechar</button>
+                <button type="button" class="btn-admin-secondary" id="lesson-plan-print-btn">🖨️ Imprimir</button>
+                <button type="button" class="btn-admin-primary" id="lesson-plan-copy-btn">📋 Copiar para Docs/Word</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Command Palette Global (Ctrl+K) -->
     <div class="admin-modal-overlay" id="cmd-palette-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" aria-hidden="true">

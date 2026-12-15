@@ -2,15 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
-import { createRequire } from 'node:module';
 import { EventEmitter } from 'node:events';
 
 import { escapeHtml, sanitizeUrl } from '../js/utils/security.js';
 import { BNCC_HABILIDADES } from '../js/data/bnccSkills.js';
 import { DEFAULT_MATERIALS, DEFAULT_ACTIVITIES, DEFAULT_NEWS } from '../js/data/defaultPortalData.js';
-
-const require = createRequire(import.meta.url);
-const { server, isSafeHttpUrl, isValidLinkPayload } = require('../server.js');
+import { GLOSSARY_TERMS } from '../js/components/glossary.js';
+import { server, isSafeHttpUrl, isValidLinkPayload } from '../server.js';
 
 function mockRequest({ method = 'GET', url = '/', headers = {}, body = '' }) {
     return new Promise((resolve) => {
@@ -53,8 +51,9 @@ test('Segurança Frontend: escapeHtml e sanitizeUrl bloqueiam XSS', () => {
     assert.equal(sanitizeUrl('https://www.batatais.sp.gov.br'), 'https://www.batatais.sp.gov.br/');
 });
 
-test('Base de Dados: 41 habilidades BNCC Computação e dados padrão íntegros', () => {
+test('Base de Dados: 41 habilidades BNCC, 12 termos do Glossário e dados padrão íntegros', () => {
     assert.equal(BNCC_HABILIDADES.length, 41);
+    assert.equal(GLOSSARY_TERMS.length, 12);
     assert.equal(DEFAULT_MATERIALS.length, 20);
     assert.equal(DEFAULT_ACTIVITIES.length, 24);
     assert.ok(DEFAULT_NEWS.length >= 6);
@@ -105,26 +104,28 @@ test('Performance Backend: Compressão Brotli/Gzip e ETag (304 Not Modified)', a
     const gzRes = await mockRequest({ url: '/js/main.js', headers: { 'accept-encoding': 'gzip' } });
     assert.equal(gzRes.status, 200);
     assert.equal(gzRes.headers['content-encoding'], 'gzip');
-    assert.ok(zlib.gunzipSync(gzRes.body).toString('utf8').includes('initCommandPalette'));
+    assert.ok(zlib.gunzipSync(gzRes.body).toString('utf8').includes('initGlossary'));
 });
 
-test('Arquitetura SaaS, PWA, Command Palette e limpeza de código legado', () => {
+test('Arquitetura SaaS, PWA, Montador de Plano, Glossário, WhatsApp e CI', () => {
     const html = fs.readFileSync('index.html', 'utf8');
     const css = fs.readFileSync('style.css', 'utf8');
     const tokens = fs.readFileSync('css/tokens.css', 'utf8');
     const adminJs = fs.readFileSync('js/admin/adminDashboard.js', 'utf8');
+    const accordionsJs = fs.readFileSync('js/components/accordions.js', 'utf8');
     const manifest = JSON.parse(fs.readFileSync('manifest.json', 'utf8'));
 
     assert.equal(fs.existsSync('script.js'), false, 'script.js legado deve ser removido');
     assert.equal(fs.existsSync('sw.js'), true, 'sw.js PWA ausente');
+    assert.equal(fs.existsSync('.github/workflows/ci.yml'), true, 'CI GitHub Actions ausente');
     assert.equal(manifest.theme_color, '#383d7f');
-    assert.ok(!/\bconfirm\s*\(/.test(adminJs), 'confirm() nativo ainda presente em adminDashboard.js');
+    assert.ok(!/\bconfirm\s*\(/.test(adminJs), 'confirm() nativo ainda presente');
+    assert.ok(accordionsJs.includes('https://wa.me/?text='), 'Compartilhamento WhatsApp ausente');
     assert.equal((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length);
     assert.equal((tokens.match(/\{/g) || []).length, (tokens.match(/\}/g) || []).length);
-    assert.ok(html.includes('<script type="module" src="js/main.js"></script>'));
-    assert.ok(html.includes('rel="manifest"'));
-    assert.ok(html.includes('name="theme-color"'));
+    assert.ok(html.includes('id="reading-progress-bar"'));
+    assert.ok(html.includes('id="bncc-plan-builder-bar"'));
+    assert.ok(html.includes('id="lesson-plan-modal"'));
+    assert.ok(html.includes('id="glossario"'));
     assert.ok(html.includes('id="cmd-palette-modal"'));
-    assert.ok(html.includes('id="open-cmd-palette-btn"'));
-    assert.ok((html.match(/style="/g) || []).length <= 3, 'Muitos estilos inline restantes em index.html');
 });

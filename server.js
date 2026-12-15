@@ -1,13 +1,16 @@
-const http = require('node:http');
-const fs = require('node:fs');
-const fsp = require('node:fs/promises');
-const path = require('node:path');
-const crypto = require('node:crypto');
-const zlib = require('node:zlib');
-const { execFile } = require('node:child_process');
-const { promisify } = require('node:util');
+import http from 'node:http';
+import fs from 'node:fs';
+import fsp from 'node:fs/promises';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import zlib from 'node:zlib';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 
 const execFileAsync = promisify(execFile);
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_ROOT = path.resolve(__dirname);
@@ -53,7 +56,7 @@ const MIME_TYPES = {
 // ==========================================
 // Validadores de Domínio & Segurança
 // ==========================================
-const isSafeHttpUrl = (rawUrl) => {
+export const isSafeHttpUrl = (rawUrl) => {
     if (typeof rawUrl !== 'string') return false;
     const trimmed = rawUrl.trim();
     if (trimmed === '#') return true;
@@ -65,7 +68,7 @@ const isSafeHttpUrl = (rawUrl) => {
     }
 };
 
-const isValidLinkPayload = (item) => {
+export const isValidLinkPayload = (item) => {
     if (!item || typeof item !== 'object') return false;
     const ano = Number(item.ano);
     const bimestre = Number(item.bimestre);
@@ -76,7 +79,6 @@ const isValidLinkPayload = (item) => {
 };
 
 const isAuthorizedAdmin = (req) => {
-    // Se ADMIN_TOKEN estiver configurado no ambiente, exige validação em tempo constante
     if (ADMIN_TOKEN) {
         const provided = String(req.headers['x-admin-token'] || '');
         const expectedBuf = Buffer.from(ADMIN_TOKEN, 'utf8');
@@ -85,7 +87,6 @@ const isAuthorizedAdmin = (req) => {
         return crypto.timingSafeEqual(expectedBuf, providedBuf);
     }
 
-    // Sem ADMIN_TOKEN configurado (uso local): exige origem permitida ou mesmo host local
     const origin = req.headers.origin;
     if (origin && !ALLOWED_ORIGINS.has(origin)) {
         return false;
@@ -218,7 +219,7 @@ const sendJson = (res, statusCode, payload) => {
 };
 
 // ==========================================
-// Servidor de Arquivos Estáticos Seguro (Previne Path Traversal CWE-22)
+// Servidor de Arquivos Estáticos Seguro + Brotli/Gzip + ETag
 // ==========================================
 const serveStaticFile = async (req, res) => {
     const reqUrl = req.url || '/';
@@ -289,7 +290,7 @@ const serveStaticFile = async (req, res) => {
 // ==========================================
 // Servidor HTTP Principal
 // ==========================================
-const server = http.createServer(async (req, res) => {
+export const server = http.createServer(async (req, res) => {
     const origin = req.headers.origin;
     if (origin && ALLOWED_ORIGINS.has(origin)) {
         res.setHeader('Access-Control-Allow-Origin', origin);
@@ -375,7 +376,8 @@ const server = http.createServer(async (req, res) => {
     return res.end('405 Method Not Allowed');
 });
 
-if (require.main === module) {
+const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === __filename;
+if (isDirectRun) {
     server.listen(PORT, '127.0.0.1', () => {
         console.log(`\n🚀 Servidor Educação Digital rodando em: http://localhost:${PORT}`);
         if (!ADMIN_TOKEN) {
@@ -383,5 +385,3 @@ if (require.main === module) {
         }
     });
 }
-
-module.exports = { server, isSafeHttpUrl, isValidLinkPayload };

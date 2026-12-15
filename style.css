@@ -4350,3 +4350,216 @@ html[data-contrast="high"] .bncc-page-btn.active {
         border-color: #6b73c9;
     }
 }
+
+
+@layer theme-batatais {
+    /* Barra de Progresso de Leitura no topo */
+    .reading-progress-track {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: transparent;
+        z-index: 100001;
+        pointer-events: none;
+    }
+    .reading-progress-bar {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(90deg, #383d7f 0%, #4169ba 55%, #913032 100%);
+        transition: width 0.08s linear;
+    }
+
+    /* Selo "Atualizado" na Notícia Destaque */
+    .news-updated-badge {
+        font-size: 0.65rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.18rem 0.6rem;
+        border-radius: 999px;
+        background: #dcfce7;
+        color: #15803d;
+        margin-right: auto;
+    }
+    html[data-theme="dark"] .news-updated-badge {
+        background: rgba(22, 163, 74, 0.22);
+        color: #86efac;
+    }
+
+    /* Botão Compartilhar no WhatsApp nos Bimestres */
+    .btn-whatsapp-link {
+        width: 40px;
+        height: 42px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        background: #ecfdf5;
+        color: #15803d;
+        border: 1px solid rgba(21, 128, 61, 0.25);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-whatsapp-link:hover {
+        background: #16a34a;
+        color: #ffffff;
+        border-color: #16a34a;
+        transform: translateY(-2px);
+    }
+    html[data-theme="dark"] .btn-whatsapp-link {
+        background: rgba(22, 163, 74, 0.14);
+        color: #86efac;
+        border-color: rgba(134, 239, 172, 0.28);
+    }
+
+    /* Barra do Montador de Plano de Aula BNCC */
+    .bncc-plan-builder-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-bottom: 1.5rem;
+        padding: 0.9rem 1.25rem;
+        background: linear-gradient(135deg, #383d7f 0%, #4169ba 100%);
+        color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(56, 61, 127, 0.22);
+    }
+    .bncc-plan-summary {
+        font-size: 0.92rem;
+        font-weight: 600;
+    }
+    .bncc-plan-actions {
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+    }
+    .btn-plan-primary {
+        background: #ffffff;
+        color: #383d7f;
+        border: none;
+        border-radius: 1.5rem;
+        padding: 0.5rem 1.15rem;
+        font-family: var(--font-main);
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+    .btn-plan-primary:hover {
+        background: #913032;
+        color: #ffffff;
+    }
+    .btn-plan-clear {
+        background: rgba(255, 255, 255, 0.16);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 1.5rem;
+        padding: 0.5rem 0.95rem;
+        font-family: var(--font-main);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+    .bncc-card-actions {
+        display: flex;
+        gap: 0.45rem;
+        flex-wrap: wrap;
+    }
+    .btn-select-plan {
+        background: var(--white);
+        color: #383d7f;
+        border: 1px solid rgba(56, 61, 127, 0.35);
+        border-radius: 8px;
+        padding: 0.42rem 0.7rem;
+        font-family: var(--font-main);
+        font-size: 0.75rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    .btn-select-plan.active,
+    .btn-select-plan:hover {
+        background: #913032;
+        color: #ffffff;
+        border-color: #913032;
+    }
+    .bncc-skill-card.is-selected-for-plan {
+        border-color: #913032;
+        box-shadow: 0 8px 22px rgba(145, 48, 50, 0.16);
+    }
+
+    /* Glossário Interativo de EDM */
+    .glossary-search-box {
+        max-width: 560px;
+        margin-bottom: 1.75rem;
+    }
+    .glossary-search-input {
+        width: 100%;
+        padding: 0.8rem 1.15rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--white);
+        color: var(--text-color);
+        font-family: var(--font-main);
+        font-size: 0.92rem;
+    }
+    .glossary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.15rem;
+    }
+    .glossary-card {
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        box-shadow: var(--shadow-sm);
+        transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glossary-card:hover {
+        border-color: #383d7f;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(56, 61, 127, 0.1);
+    }
+    .glossary-tag {
+        align-self: flex-start;
+        font-size: 0.68rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        background: #f4f5fb;
+        color: #383d7f;
+    }
+    html[data-theme="dark"] .glossary-tag {
+        background: rgba(107, 115, 201, 0.2);
+        color: #c7d2fe;
+    }
+    .glossary-card h3 {
+        font-size: 1.05rem;
+        color: var(--cor-texto-escuro);
+        margin: 0;
+    }
+    .glossary-card p {
+        font-size: 0.88rem;
+        color: var(--text-color);
+        line-height: 1.55;
+        margin: 0;
+    }
+    .glossary-empty {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-color);
+        opacity: 0.75;
+    }
+}

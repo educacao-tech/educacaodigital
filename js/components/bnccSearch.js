@@ -1,6 +1,6 @@
 import { BNCC_HABILIDADES } from '../data/bnccSkills.js';
 import { escapeHtml } from '../utils/security.js';
-import { copyToClipboard } from './toast.js';
+import { copyToClipboard, showToast } from './toast.js';
 
 const BNCC_PAGE_SIZE = 9;
 
@@ -14,11 +14,84 @@ export function initBnccSearch() {
     const bnccPagination = document.getElementById('bncc-pagination');
     const bnccPrintBtn = document.getElementById('bncc-print-btn');
 
+    // Montador de Plano de Aula
+    const planBar = document.getElementById('bncc-plan-builder-bar');
+    const planCountEl = document.getElementById('bncc-plan-selected-count');
+    const openPlanBtn = document.getElementById('bncc-open-plan-btn');
+    const clearPlanBtn = document.getElementById('bncc-clear-plan-btn');
+    const planModal = document.getElementById('lesson-plan-modal');
+    const planCloseBtn = document.getElementById('lesson-plan-close');
+    const planCancelBtn = document.getElementById('lesson-plan-cancel-btn');
+    const planPreviewArea = document.getElementById('lesson-plan-preview');
+    const planCopyBtn = document.getElementById('lesson-plan-copy-btn');
+    const planPrintBtn = document.getElementById('lesson-plan-print-btn');
+    const planSchoolInput = document.getElementById('plan-school-input');
+    const planTopicInput = document.getElementById('plan-topic-input');
+    const planBimestreSelect = document.getElementById('plan-bimestre-select');
+
     if (!bnccCardsGrid) return;
 
     let activeFilter = 'all';
     let currentPage = 1;
     let lastFiltered = BNCC_HABILIDADES;
+    const selectedCodes = new Set();
+
+    const updatePlanBar = () => {
+        if (!planBar || !planCountEl) return;
+        const count = selectedCodes.size;
+        planCountEl.textContent = String(count);
+        planBar.classList.toggle('is-hidden', count === 0);
+    };
+
+    const buildLessonPlanText = () => {
+        const chosen = BNCC_HABILIDADES.filter(h => selectedCodes.has(h.codigo));
+        const escola = (planSchoolInput?.value || '').trim() || 'EMEB ___________________________';
+        const tema = (planTopicInput?.value || '').trim() || 'Educação Digital e Midiática na Prática';
+        const bimestre = planBimestreSelect?.value || '1º Bimestre';
+        const anos = [...new Set(chosen.map(h => h.ano))].join(', ') || 'EF1';
+        const eixos = [...new Set(chosen.map(h => h.eixo))].join(' • ') || 'BNCC Computação';
+
+        const skillsBlock = chosen.map((h, i) =>
+            `${i + 1}. [${h.codigo}] (${h.ano} — ${h.eixo})\n   ${h.descricao}\n   Sugestão prática: ${h.exemplo}`
+        ).join('\n\n');
+
+        return [
+            'PREFEITURA MUNICIPAL DA ESTÂNCIA TURÍSTICA DE BATATAIS',
+            'SECRETARIA MUNICIPAL DE EDUCAÇÃO — EDUCAÇÃO DIGITAL E MIDIÁTICA',
+            '================================================================',
+            `PLANO DE AULA — ${tema.toUpperCase()}`,
+            `Escola: ${escola}`,
+            `Ano(s)/Turma: ${anos} | Período: ${bimestre}`,
+            `Eixo(s) BNCC: ${eixos}`,
+            '',
+            '1. HABILIDADES DA BNCC COMPUTAÇÃO SELECIONADAS',
+            '----------------------------------------------------------------',
+            skillsBlock || '(Nenhuma habilidade selecionada)',
+            '',
+            '2. OBJETIVOS DE APRENDIZAGEM',
+            '----------------------------------------------------------------',
+            '- Desenvolver as competências digitais e de pensamento computacional previstas nas habilidades acima.',
+            '- Promover uso crítico, ético, criativo e seguro das tecnologias no ambiente escolar.',
+            '',
+            '3. METODOLOGIA / DESENVOLVIMENTO DA AULA',
+            '----------------------------------------------------------------',
+            '- Acolhimento e problematização inicial (10 min)',
+            '- Atividade prática / desplugada ou em laboratório (25 min)',
+            '- Socialização das soluções e fechamento coletivo (15 min)',
+            '',
+            '4. RECURSOS DIDÁTICOS',
+            '----------------------------------------------------------------',
+            '- Materiais impressos/desplugados, lousa, tablets ou computadores da escola.',
+            '',
+            '5. AVALIAÇÃO',
+            '----------------------------------------------------------------',
+            '- Observação da participação, resolução colaborativa de problemas e registro das produções dos estudantes.'
+        ].join('\n');
+    };
+
+    const refreshPlanPreview = () => {
+        if (planPreviewArea) planPreviewArea.value = buildLessonPlanText();
+    };
 
     const renderPagination = (totalItems) => {
         if (!bnccPagination) return;
@@ -93,8 +166,10 @@ export function initBnccSearch() {
         const paginated = filtered.slice(startIdx, startIdx + BNCC_PAGE_SIZE);
         renderPagination(filtered.length);
 
-        bnccCardsGrid.innerHTML = paginated.map(item => `
-            <div class="bncc-skill-card">
+        bnccCardsGrid.innerHTML = paginated.map(item => {
+            const isSelected = selectedCodes.has(item.codigo);
+            return `
+            <div class="bncc-skill-card${isSelected ? ' is-selected-for-plan' : ''}">
                 <div>
                     <div class="bncc-card-header">
                         <span class="bncc-code-tag">${escapeHtml(item.icone)} ${escapeHtml(item.codigo)}</span>
@@ -108,16 +183,35 @@ export function initBnccSearch() {
                         <strong>💡 Exemplo prático:</strong> ${escapeHtml(item.exemplo)}
                     </div>
                 </div>
-                <div class="bncc-card-footer" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <div class="bncc-card-footer bncc-card-actions">
+                    <button type="button" class="btn-select-plan${isSelected ? ' active' : ''}" data-select-code="${escapeHtml(item.codigo)}" aria-pressed="${isSelected ? 'true' : 'false'}" title="Incluir habilidade no Montador de Plano de Aula">
+                        ${isSelected ? '✓ No Plano' : '+ Plano'}
+                    </button>
                     <button type="button" class="btn-copy-code" data-copy-text="${escapeHtml(item.codigo)}" title="Copiar apenas o código">
                         📋 Código
                     </button>
-                    <button type="button" class="btn-copy-code btn-copy-full" data-copy-text="${escapeHtml(item.codigo + ' - ' + item.descricao)}" title="Copiar código e descrição completa para o plano de aula">
-                        📝 Copiar Habilidade
+                    <button type="button" class="btn-copy-code btn-copy-full" data-copy-text="${escapeHtml(item.codigo + ' - ' + item.descricao)}" title="Copiar código e descrição completa">
+                        📝 Copiar
                     </button>
                 </div>
             </div>
-        `).join('');
+        `;
+        }).join('');
+
+        bnccCardsGrid.querySelectorAll('.btn-select-plan').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const code = btn.getAttribute('data-select-code');
+                if (!code) return;
+                if (selectedCodes.has(code)) {
+                    selectedCodes.delete(code);
+                } else {
+                    selectedCodes.add(code);
+                    showToast(`${code} adicionada ao Plano de Aula!`, '📝');
+                }
+                updatePlanBar();
+                renderCards();
+            });
+        });
 
         bnccCardsGrid.querySelectorAll('.btn-copy-code').forEach(btn => {
             btn.addEventListener('click', (e) => {
@@ -138,6 +232,47 @@ export function initBnccSearch() {
             });
         });
     };
+
+    // Eventos do Montador de Plano de Aula
+    const closePlanModal = () => {
+        if (!planModal) return;
+        planModal.classList.remove('active');
+        planModal.setAttribute('aria-hidden', 'true');
+    };
+
+    if (openPlanBtn && planModal) {
+        openPlanBtn.addEventListener('click', () => {
+            refreshPlanPreview();
+            planModal.classList.add('active');
+            planModal.setAttribute('aria-hidden', 'false');
+        });
+    }
+    if (clearPlanBtn) {
+        clearPlanBtn.addEventListener('click', () => {
+            selectedCodes.clear();
+            updatePlanBar();
+            renderCards();
+            showToast('Seleção do plano de aula limpa.', '🧹');
+        });
+    }
+    if (planCloseBtn) planCloseBtn.addEventListener('click', closePlanModal);
+    if (planCancelBtn) planCancelBtn.addEventListener('click', closePlanModal);
+    [planSchoolInput, planTopicInput, planBimestreSelect].forEach(el => {
+        if (el) el.addEventListener('input', refreshPlanPreview);
+    });
+    if (planCopyBtn && planPreviewArea) {
+        planCopyBtn.addEventListener('click', () => copyToClipboard(planPreviewArea.value, 'Plano de Aula copiado! Cole direto no Docs ou Word.'));
+    }
+    if (planPrintBtn && planPreviewArea) {
+        planPrintBtn.addEventListener('click', () => {
+            const win = window.open('', '_blank', 'width=850,height=700');
+            if (!win) return;
+            win.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Plano de Aula — EduMídia Batatais</title><style>body{font-family:Arial,sans-serif;padding:28px;color:#1f2937;line-height:1.55;white-space:pre-wrap;font-size:13px;}</style></head><body>${escapeHtml(planPreviewArea.value)}</body></html>`);
+            win.document.close();
+            win.focus();
+            win.print();
+        });
+    }
 
     if (bnccSearchInput) {
         bnccSearchInput.addEventListener('input', () => {
@@ -205,5 +340,6 @@ export function initBnccSearch() {
         });
     }
 
+    updatePlanBar();
     renderCards();
 }

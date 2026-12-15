@@ -1,8 +1,9 @@
 {
   "name": "educacaodigital",
   "version": "1.0.0",
-  "description": "",
-  "main": "script.js",
+  "type": "module",
+  "description": "Portal de Educação Digital e Midiática — Rede Municipal de Batatais",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
     "dev": "live-server",

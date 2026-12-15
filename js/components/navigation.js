@@ -86,25 +86,35 @@ export function initNavigation() {
         }
     });
 
-    // Voltar ao Topo
+    // Voltar ao Topo + Barra de Progresso de Leitura
     const backToTopButton = document.getElementById('back-to-top');
-    if (backToTopButton) {
+    const readingBar = document.getElementById('reading-progress-bar');
+    if (backToTopButton || readingBar) {
         let isScrolling = false;
         window.addEventListener('scroll', () => {
             if (!isScrolling) {
                 window.requestAnimationFrame(() => {
-                    backToTopButton.classList.toggle('visible', window.scrollY > 300);
+                    if (backToTopButton) {
+                        backToTopButton.classList.toggle('visible', window.scrollY > 300);
+                    }
+                    if (readingBar) {
+                        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+                        readingBar.style.width = `${progress}%`;
+                    }
                     isScrolling = false;
                 });
                 isScrolling = true;
             }
         }, { passive: true });
 
-        backToTopButton.addEventListener('click', (e) => {
-            e.preventDefault();
-            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-        });
+        if (backToTopButton) {
+            backToTopButton.addEventListener('click', (e) => {
+                e.preventDefault();
+                const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+        }
     }
 
     // Animação de entrada suave

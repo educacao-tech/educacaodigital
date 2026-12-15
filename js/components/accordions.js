@@ -5,6 +5,7 @@ import { sanitizeUrl } from '../utils/security.js';
 const DOWNLOAD_SVG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 const COPY_SVG_ICON = '<svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
 const CHECK_SVG_ICON = '<svg class="check-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+const WHATSAPP_SVG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
 
 function setupBimestreCopyButton(btn, url, isAvailable, labelInfo) {
     let parent = btn.parentElement;
@@ -43,6 +44,27 @@ function setupBimestreCopyButton(btn, url, isAvailable, labelInfo) {
         };
     } else {
         copyBtn.style.display = 'none';
+    }
+
+    let waLink = parent.querySelector('.btn-whatsapp-link');
+    if (!waLink) {
+        waLink = document.createElement('a');
+        waLink.className = 'btn-whatsapp-link';
+        waLink.setAttribute('target', '_blank');
+        waLink.setAttribute('rel', 'noopener noreferrer');
+        waLink.innerHTML = WHATSAPP_SVG_ICON;
+        parent.appendChild(waLink);
+    }
+
+    if (isAvailable && url && url !== '#') {
+        const shareText = encodeURIComponent(`${labelInfo} — EduMídia Batatais:\n${url}`);
+        waLink.style.display = 'inline-flex';
+        waLink.setAttribute('href', `https://wa.me/?text=${shareText}`);
+        waLink.setAttribute('title', `Compartilhar ${labelInfo} no WhatsApp`);
+        waLink.setAttribute('aria-label', `Compartilhar ${labelInfo} no WhatsApp`);
+    } else {
+        waLink.style.display = 'none';
+        waLink.setAttribute('href', '#');
     }
 }
 

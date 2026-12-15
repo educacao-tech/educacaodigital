@@ -20,10 +20,12 @@ export function renderNewsSection() {
         const isExternal = safeUrl.startsWith('http://') || safeUrl.startsWith('https://');
         const targetAttr = isExternal ? ' target="_blank" rel="noopener noreferrer"' : '';
         const featuredClass = idx === 0 ? ' news-card-featured' : '';
+        const newBadge = idx === 0 ? '<span class="news-updated-badge">Atualizado</span>' : '';
         return `
             <article class="news-card${featuredClass}">
                 <div class="news-card-meta">
                     <span class="news-category">${escapeHtml(item.categoria)}</span>
+                    ${newBadge}
                     <span class="news-date">${escapeHtml(item.data)}</span>
                 </div>
                 <h3 class="news-title">${escapeHtml(item.titulo)}</h3>

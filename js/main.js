@@ -7,6 +7,7 @@ import { applyMostraUrl, renderNewsSection } from './components/news.js';
 import { initModalFocusTrap } from './components/modalFocusTrap.js';
 import { initCommandPalette } from './components/commandPalette.js';
 import { initMyGrade } from './components/myGrade.js';
+import { initGlossary } from './components/glossary.js';
 import { initAdminDashboard } from './admin/adminDashboard.js';
 import { loadRemoteLinksData } from './services/apiClient.js';
 
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initModalFocusTrap();
     initCommandPalette();
     initMyGrade();
+    initGlossary();
     initAdminDashboard();
 
     loadRemoteLinksData(() => {

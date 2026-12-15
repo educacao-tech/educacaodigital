@@ -28,6 +28,7 @@ export function initCommandPalette() {
             { type: 'Documento', title: 'Currículo EF1 (PDF Oficial)', desc: 'Documento orientador de Educação Digital e Midiática', url: 'https://drive.google.com/file/d/1UHh3iLtP54oTOKOUK-8CGi44D_cobQwI/view?usp=sharing' },
             { type: 'Acervo', title: 'Livros Didáticos (Google Drive)', desc: 'Coleções didáticas selecionadas para 1º ao 5º ano', url: 'https://drive.google.com/drive/folders/177WODrM4SrMP3Hjqtmz4akIFkQHRS0rB?usp=sharing' },
             { type: 'Seção', title: 'BNCC Computação — Vídeos Explicativos', desc: 'Playlist e aulas práticas de formação', url: '#bncc-videos' },
+            { type: 'Glossário', title: 'Glossário de Educação Digital e Midiática', desc: 'Algoritmo, Decomposição, ECA Digital, LGPD e mais', url: '#glossario' },
             { type: 'Seção', title: 'Inclusão, Acessibilidade e LGPD', desc: 'Tecnologias assistivas, Marco Civil e cultura antibullying', url: '#inclusao' }
         ];
 
