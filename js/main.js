@@ -8,6 +8,7 @@ import { initModalFocusTrap } from './components/modalFocusTrap.js';
 import { initCommandPalette } from './components/commandPalette.js';
 import { initMyGrade } from './components/myGrade.js';
 import { initGlossary } from './components/glossary.js';
+import { initCookieBanner } from './components/cookieBanner.js';
 import { initAdminDashboard } from './admin/adminDashboard.js';
 import { loadRemoteLinksData } from './services/apiClient.js';
 
@@ -25,6 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCommandPalette();
     initMyGrade();
     initGlossary();
+    initCookieBanner();
     initAdminDashboard();
 
     loadRemoteLinksData(() => {

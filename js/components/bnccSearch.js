@@ -1,6 +1,7 @@
 import { BNCC_HABILIDADES } from '../data/bnccSkills.js';
 import { escapeHtml } from '../utils/security.js';
 import { copyToClipboard, showToast } from './toast.js';
+import { trackEvent } from '../services/analytics.js';
 
 const BNCC_PAGE_SIZE = 9;
 
@@ -222,6 +223,7 @@ export function initBnccSearch() {
                 const copyText = buttonEl.getAttribute('data-copy-text');
                 if (copyText) {
                     copyToClipboard(copyText, 'Habilidade copiada para o plano de aula!');
+                    trackEvent('copy_bncc_skill', { code: copyText.slice(0, 8) });
                     const originalText = buttonEl.innerHTML;
                     buttonEl.innerHTML = '✅ Copiado!';
                     buttonEl.style.background = '#16a34a';
@@ -246,6 +248,7 @@ export function initBnccSearch() {
     if (openPlanBtn && planModal) {
         openPlanBtn.addEventListener('click', () => {
             refreshPlanPreview();
+            trackEvent('generate_lesson_plan', { skills_count: selectedCodes.size });
             planModal.classList.add('active');
             planModal.setAttribute('aria-hidden', 'false');
         });
@@ -309,6 +312,7 @@ export function initBnccSearch() {
 
     if (bnccPrintBtn) {
         bnccPrintBtn.addEventListener('click', () => {
+            trackEvent('print_bncc', { filter: activeFilter, count: lastFiltered.length });
             const printWin = window.open('', '_blank', 'width=900,height=700');
             if (!printWin) return;
             const filterLabel = activeFilter === 'all' ? 'Todos os Anos (1º ao 5º Ano EF1)' : activeFilter;

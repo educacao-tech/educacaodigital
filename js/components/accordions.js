@@ -1,6 +1,7 @@
 import { getStoredMaterials, getStoredActivities } from '../services/storageService.js';
 import { copyToClipboard } from './toast.js';
 import { sanitizeUrl } from '../utils/security.js';
+import { trackEvent } from '../services/analytics.js';
 
 const DOWNLOAD_SVG_ICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
 const COPY_SVG_ICON = '<svg class="copy-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
@@ -34,6 +35,7 @@ function setupBimestreCopyButton(btn, url, isAvailable, labelInfo) {
             e.stopPropagation();
             const copied = await copyToClipboard(url, `Link do ${labelInfo} copiado! Pronto para colar no WhatsApp.`);
             if (copied) {
+                trackEvent('copy_material_link', { material: labelInfo });
                 copyBtn.classList.add('copied');
                 copyBtn.innerHTML = CHECK_SVG_ICON;
                 setTimeout(() => {
@@ -62,6 +64,7 @@ function setupBimestreCopyButton(btn, url, isAvailable, labelInfo) {
         waLink.setAttribute('href', `https://wa.me/?text=${shareText}`);
         waLink.setAttribute('title', `Compartilhar ${labelInfo} no WhatsApp`);
         waLink.setAttribute('aria-label', `Compartilhar ${labelInfo} no WhatsApp`);
+        waLink.onclick = () => trackEvent('share_whatsapp', { material: labelInfo });
     } else {
         waLink.style.display = 'none';
         waLink.setAttribute('href', '#');
@@ -111,6 +114,7 @@ function renderSectionAccordions(sectionSelector, items, labelPrefix) {
                 const isAvailable = entry.status === 'active' && entry.url && entry.url !== '#';
                 if (isAvailable) availableCount++;
                 updateBimestreButtonState(btn, isAvailable, entry.url);
+                btn.onclick = isAvailable ? () => trackEvent('open_material', { material: labelInfo }) : null;
                 setupBimestreCopyButton(btn, sanitizeUrl(entry.url), isAvailable, labelInfo);
             }
         });
@@ -208,6 +212,7 @@ export function initAccordions() {
                 bar.querySelectorAll('.bimestre-filter-btn').forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
                 const selectedBim = btn.getAttribute('data-bimestre');
+                trackEvent('filter_bimestre', { section: bar.getAttribute('data-target-section'), bimestre: selectedBim });
 
                 targetSection.querySelectorAll('.accordion-item').forEach(item => {
                     const content = item.querySelector('.accordion-content');

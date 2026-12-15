@@ -1,4 +1,5 @@
 import { showToast } from './toast.js';
+import { trackEvent } from '../services/analytics.js';
 
 const STORAGE_KEY = 'edumidia_my_grade';
 
@@ -58,6 +59,7 @@ export function initMyGrade() {
         btn.addEventListener('click', () => {
             const grade = btn.getAttribute('data-grade') || 'all';
             localStorage.setItem(STORAGE_KEY, grade);
+            trackEvent('select_my_grade', { grade });
             applyGradePreference(grade, true);
         });
     });
