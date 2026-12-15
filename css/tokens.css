@@ -1,0 +1,114 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — EduMídia Batatais 2026
+   Identidade Oficial: Prefeitura Municipal de Batatais (batatais.sp.gov.br)
+   ========================================================================== */
+
+:root {
+    /* 1. Sistema de Cores Institucionais */
+    --cor-primaria-fundo: #383d7f;
+    --cor-primaria-fonte: #ffffff;
+    --cor-secundaria-azul: #4169ba;
+    --cor-link-azul: #007fe2;
+    --cor-destaque-vinho: #913032;
+    --cor-texto-escuro: #012c3d;
+    --cor-texto-corpo: #4d4d4d;
+    --cor-borda-sutil: #dadada;
+    --cor-faixa-cinza: #f2f2f2;
+
+    /* Tokens Semânticos (Light Mode) */
+    --primary-color: var(--cor-primaria-fundo);
+    --secondary-color: var(--cor-secundaria-azul);
+    --accent-color: var(--cor-destaque-vinho);
+    --text-color: var(--cor-texto-corpo);
+    --bg-light: var(--cor-faixa-cinza);
+    --white: #ffffff;
+    --border-color: var(--cor-borda-sutil);
+    --btn-bimestre-bg: #f4f5fb;
+    --btn-bimestre-text: var(--cor-primaria-fundo);
+
+    /* 2. Sistema de Espaçamentos (Base 4px) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* 3. Escala Tipográfica Fluida (clamp) */
+    --font-main: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-title: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --text-xs: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+    --text-sm: clamp(0.84rem, 0.82rem + 0.15vw, 0.9rem);
+    --text-base: clamp(0.95rem, 0.92rem + 0.2vw, 1.02rem);
+    --text-lg: clamp(1.12rem, 1.05rem + 0.35vw, 1.28rem);
+    --text-xl: clamp(1.35rem, 1.2rem + 0.8vw, 1.75rem);
+    --text-2xl: clamp(1.9rem, 1.5rem + 2vw, 3.1rem);
+
+    /* 4. Sistema de Bordas e Sombras */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-pill: 9999px;
+    --shadow-sm: 0 2px 6px rgba(1, 44, 61, 0.06);
+    --shadow-md: 0 4px 14px rgba(1, 44, 61, 0.08);
+    --shadow-lg: 0 10px 24px rgba(56, 61, 127, 0.14);
+
+    /* 5. Escala de Movimento e Z-Index */
+    --transition-speed: 0.25s;
+    --z-sticky: 100;
+    --z-header: 200;
+    --z-modal: 400;
+    --z-toast: 500;
+}
+
+/* Tokens Semânticos (Dark Mode) */
+html[data-theme="dark"] {
+    --cor-primaria-fundo: #383d7f;
+    --cor-secundaria-azul: #6384d4;
+    --cor-destaque-vinho: #c44a4d;
+    --cor-texto-escuro: #e2e8f0;
+    --cor-texto-corpo: #cbd5e1;
+    --cor-borda-sutil: rgba(255, 255, 255, 0.12);
+    --cor-faixa-cinza: #1e293b;
+
+    --primary-color: #6b73c9;
+    --secondary-color: #4169ba;
+    --accent-color: #c44a4d;
+    --text-color: #d1d5db;
+    --bg-light: #151b2b;
+    --white: #0f1420;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 10px 18px -3px rgba(0, 0, 0, 0.5);
+    --border-color: rgba(255, 255, 255, 0.12);
+    --btn-bimestre-bg: #1b2236;
+    --btn-bimestre-text: #c7d2fe;
+}
+
+/* Container Queries para Grades de Cards Responsivos */
+.news-editorial-grid,
+.highlights-bar-inner {
+    container-type: inline-size;
+}
+
+@container (max-width: 560px) {
+    .news-card-featured {
+        grid-column: span 1;
+        padding: var(--space-4);
+    }
+}
+
+/* Skeleton Loader Reutilizável */
+.skeleton {
+    background: linear-gradient(90deg, var(--bg-light) 25%, rgba(56, 61, 127, 0.12) 50%, var(--bg-light) 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+    border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}

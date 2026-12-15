@@ -8,7 +8,7 @@
     "dev": "live-server",
     "publish": "git add . && (git commit -m \"Atualização automática de links e arquivos\" || echo Sem alterações para salvar) && git push origin main",
     "push": "npm run publish",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test tests/portal.test.mjs"
   },
   "repository": {
     "type": "git",

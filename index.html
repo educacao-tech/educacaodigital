@@ -18,14 +18,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Link para o arquivo CSS -->
+    <meta name="theme-color" content="#383d7f">
+    <link rel="manifest" href="manifest.json">
     <link rel="icon" href="logo.png" type="image/png">
     <link rel="stylesheet" href="style.css">
     <!-- Garante que todos os links abram na página principal do Google Sites -->
     <base target="_top">
+    <!-- Dados Estruturados SEO (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "EduMídia — Educação Digital e Midiática de Batatais",
+        "description": "Portal integrado de formação, planejamentos pedagógicos e recursos didáticos alinhados à BNCC Computação para os Anos Iniciais do Ensino Fundamental (1º ao 5º Ano EF1).",
+        "url": "https://sites.google.com/view/edumidia-batatais/",
+        "email": "edm@educacao.batatais.sp.gov.br",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Praça Dr. Paulo de Lima Corrêa, 1 - Centro",
+            "addressLocality": "Batatais",
+            "addressRegion": "SP",
+            "postalCode": "14300-033",
+            "addressCountry": "BR"
+        },
+        "parentOrganization": {
+            "@type": "GovernmentOrganization",
+            "name": "Prefeitura Municipal da Estância Turística de Batatais",
+            "url": "https://www.batatais.sp.gov.br"
+        }
+    }
+    </script>
 </head>
 <body>
 
-    <a href="#planejamentos" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
+    <a href="#main-content" class="skip-link visually-hidden">Pular para o conteúdo principal</a>
 
     <!-- Navegação -->
     <header class="site-header">
@@ -64,19 +90,20 @@
 
             <!-- Substitua 'SEU-SITE' pela URL final do seu Google Sites -->
             <ul class="nav-links" id="nav-links">
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#destaques" target="_top">Destaques</a></li>
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#noticias" target="_top">Notícias</a></li>
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#planejamentos" target="_top">Planejamentos</a></li>
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#atividades" target="_top">Atividades</a></li>
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#mostra-atividades" target="_top">Mostra de Atividades</a></li>
+                <li><a href="https://sites.google.com/view/edumidia-batatais/#destaques" target="_top">Destaques</a></li>
+                <li><a href="https://sites.google.com/view/edumidia-batatais/#noticias" target="_top">Notícias</a></li>
+                <li><a href="https://sites.google.com/view/edumidia-batatais/#mostra-atividades" target="_top">Mostra</a></li>
                 <li><a href="https://sites.google.com/view/edumidia-batatais/#busca-bncc" target="_top">Busca BNCC</a></li>
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#pilares" target="_top">Eixos</a></li>
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#bncc-videos" target="_top">Vídeos</a></li>
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#oque-e-edm" target="_top">O que é EDM?</a></li>
-                <li><a href="https://sites.google.com/view/edumidia-batatais/#inclusao" target="_top">Inclusão</a></li>
             </ul>
 
             <div class="nav-controls">
+                <button type="button" class="btn-cmd-trigger" id="open-cmd-palette-btn" aria-label="Busca rápida global (Ctrl+K)" title="Busca rápida global (Ctrl+K)">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                    <span class="cmd-trigger-label">Buscar</span>
+                    <kbd>Ctrl K</kbd>
+                </button>
                 <button class="admin-toggle" id="open-admin-login-btn-header" aria-label="Gestão de Links (Admin)" title="Gestão de Links (Admin)">
                     <svg class="gear-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
                 </button>
@@ -92,6 +119,7 @@
         </nav>
     </header>
 
+    <main id="main-content" tabindex="-1">
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
@@ -112,38 +140,6 @@
                     Buscar Habilidades BNCC
                 </a>
             </div>
-
-            <!-- Destaques Rápidos do Portal -->
-            <div class="hero-stats-grid">
-                <a href="#destaques" class="hero-stat-card">
-                    <span class="hero-stat-icon">⭐</span>
-                    <div class="hero-stat-text">
-                        <strong>Destaques 2026</strong>
-                        <span>Carrossel de Novidades</span>
-                    </div>
-                </a>
-                <a href="#planejamentos" class="hero-stat-card">
-                    <span class="hero-stat-icon">📚</span>
-                    <div class="hero-stat-text">
-                        <strong>1º ao 5º Ano</strong>
-                        <span>Planejamentos Anuais</span>
-                    </div>
-                </a>
-                <a href="#mostra-atividades" class="hero-stat-card">
-                    <span class="hero-stat-icon">🎨</span>
-                    <div class="hero-stat-text">
-                        <strong>Mostra Pedagógica</strong>
-                        <span>Encontro Formativo</span>
-                    </div>
-                </a>
-                <a href="#busca-bncc" class="hero-stat-card">
-                    <span class="hero-stat-icon">🎯</span>
-                    <div class="hero-stat-text">
-                        <strong>BNCC Computação</strong>
-                        <span>Habilidades Mapeadas</span>
-                    </div>
-                </a>
-            </div>
         </div>
     </section>
 
@@ -152,187 +148,40 @@
         <div class="highlights-bar-inner">
             <div class="highlights-grid">
                 <a href="https://drive.google.com/file/d/1UHh3iLtP54oTOKOUK-8CGi44D_cobQwI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="highlight-card">
-                    <span class="highlight-card-icon" aria-hidden="true">📄</span>
+                    <span class="highlight-card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
                     <span>Currículo EF1 (PDF)</span>
                 </a>
                 <a href="https://drive.google.com/drive/folders/177WODrM4SrMP3Hjqtmz4akIFkQHRS0rB?usp=sharing" target="_blank" rel="noopener noreferrer" class="highlight-card">
-                    <span class="highlight-card-icon" aria-hidden="true">📘</span>
+                    <span class="highlight-card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
                     <span>Livros Didáticos</span>
                 </a>
                 <a href="#planejamentos" class="highlight-card">
-                    <span class="highlight-card-icon" aria-hidden="true">📚</span>
+                    <span class="highlight-card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
                     <span>Planejamentos EF1</span>
                 </a>
                 <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="highlight-card" data-mostra-link="true">
-                    <span class="highlight-card-icon" aria-hidden="true">🎨</span>
+                    <span class="highlight-card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
                     <span>Mostra Formativa</span>
                 </a>
                 <a href="#busca-bncc" class="highlight-card">
-                    <span class="highlight-card-icon" aria-hidden="true">🔍</span>
+                    <span class="highlight-card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                     <span>Busca BNCC</span>
                 </a>
             </div>
-        </div>
-    </section>
 
-    <!-- Seção: Carrossel com Destaques -->
-    <section id="destaques" class="section section-destaques">
-        <div class="destaques-header">
-            <div class="destaques-badge">⭐ Em Evidência • Rede Municipal de Batatais</div>
-            <h2 class="section-title">Destaques da Educação Digital</h2>
-            <p class="section-intro">Acompanhe as principais novidades, recursos didáticos, mostras e ferramentas interativas para o Ensino Fundamental.</p>
-        </div>
-
-        <div class="carousel-container" id="destaques-carousel" aria-roledescription="carousel" aria-label="Carrossel de Destaques">
-            <!-- Pista dos Slides -->
-            <div class="carousel-track-wrapper">
-                <div class="carousel-track" id="carousel-track">
-
-                    <!-- Slide 1: Mostra de Atividades do Encontro Formativo -->
-                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 de 5">
-                        <div class="slide-card slide-theme-mostra">
-                            <div class="slide-decor-glow"></div>
-                            <div class="slide-content">
-                                <span class="slide-badge">✨ NOVO • ENCONTRO FORMATIVO</span>
-                                <h3 class="slide-title">Mostra de Atividades Pedagógicas</h3>
-                                <p class="slide-desc">Acesse a pasta oficial no Google Drive com os registros, dinâmicas, fotografias e produções compartilhadas pelos professores durante os encontros de formação em Educação Digital e Midiática.</p>
-                                <div class="slide-actions">
-                                    <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-primary" data-mostra-link="true">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
-                                        Acessar Pasta no Drive
-                                    </a>
-                                    <a href="#mostra-atividades" class="btn-slide-secondary">Ver na Página</a>
-                                </div>
-                            </div>
-                            <div class="slide-media">
-                                <div class="slide-icon-circle">🎨</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 2: Planejamentos Anuais 1º ao 5º Ano -->
-                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 5">
-                        <div class="slide-card slide-theme-planejamento">
-                            <div class="slide-decor-glow"></div>
-                            <div class="slide-content">
-                                <span class="slide-badge">📚 CURRÍCULO 2026 • EF1</span>
-                                <h3 class="slide-title">Planejamentos Pedagógicos Bimestrais</h3>
-                                <p class="slide-desc">Roteiros anuais e materiais didáticos organizados por ano e bimestre, estruturados em conformidade com as diretrizes da BNCC Computação para a rede municipal.</p>
-                                <div class="slide-actions">
-                                    <a href="#planejamentos" class="btn-slide-primary">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                                        Explorar Planejamentos
-                                    </a>
-                                    <a href="https://drive.google.com/file/d/1UHh3iLtP54oTOKOUK-8CGi44D_cobQwI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-secondary">Baixar Currículo PDF</a>
-                                </div>
-                            </div>
-                            <div class="slide-media">
-                                <div class="slide-icon-circle">📖</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 3: Busca Interativa de Habilidades BNCC -->
-                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 5">
-                        <div class="slide-card slide-theme-bncc">
-                            <div class="slide-decor-glow"></div>
-                            <div class="slide-content">
-                                <span class="slide-badge">🔍 FERRAMENTA INTELIGENTE</span>
-                                <h3 class="slide-title">Busca Rápida de Habilidades BNCC</h3>
-                                <p class="slide-desc">Pesquise instantaneamente por código (ex: EF01CO01), ano letivo ou temas essenciais como pensamento computacional, algoritmos, segurança e cultura digital.</p>
-                                <div class="slide-actions">
-                                    <a href="#busca-bncc" class="btn-slide-primary">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                                        Buscar Habilidades
-                                    </a>
-                                    <a href="#pilares" class="btn-slide-secondary">Conhecer os 3 Eixos</a>
-                                </div>
-                            </div>
-                            <div class="slide-media">
-                                <div class="slide-icon-circle">🎯</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 4: Livros Didáticos & Acervo Digital -->
-                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 de 5">
-                        <div class="slide-card slide-theme-livros">
-                            <div class="slide-decor-glow"></div>
-                            <div class="slide-content">
-                                <span class="slide-badge">📘 PNLD & MATERIAIS DE APOIO</span>
-                                <h3 class="slide-title">Livros Didáticos e Acervo Pedagógico</h3>
-                                <p class="slide-desc">Acesse a pasta compartilhada no Google Drive com coleções didáticas e obras selecionadas para apoiar professores e estudantes do 1º ao 5º ano.</p>
-                                <div class="slide-actions">
-                                    <a href="https://drive.google.com/drive/folders/177WODrM4SrMP3Hjqtmz4akIFkQHRS0rB?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-primary">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
-                                        Abrir Pasta de Livros
-                                    </a>
-                                    <a href="#atividades" class="btn-slide-secondary">Atividades Práticas</a>
-                                </div>
-                            </div>
-                            <div class="slide-media">
-                                <div class="slide-icon-circle">💡</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Slide 5: Instagram Oficial -->
-                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 5">
-                        <div class="slide-card slide-theme-instagram">
-                            <div class="slide-decor-glow"></div>
-                            <div class="slide-content">
-                                <span class="slide-badge">📱 REDE MUNICIPAL • @EDUCACAODIG</span>
-                                <h3 class="slide-title">Projetos e Práticas em Sala de Aula</h3>
-                                <p class="slide-desc">Siga o perfil oficial no Instagram para acompanhar oficinas formativas, vivências desplugadas, robótica e atividades criativas das escolas municipais de Batatais.</p>
-                                <div class="slide-actions">
-                                    <a href="https://www.instagram.com/educacaodig/" target="_blank" rel="noopener noreferrer" class="btn-slide-primary btn-slide-instagram">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.415 2.175 8.796 2.163 12 2.163zm0 1.441c-3.171 0-3.543.012-4.782.069-2.834.129-4.043 1.33-4.172 4.172-.057 1.239-.069 1.618-.069 4.782s.012 3.543.069 4.782c.129 2.841 1.338 4.043 4.172 4.172 1.239.057 1.611.069 4.782.069s3.543-.012 4.782-.069c2.834-.129 4.043-1.33 4.172-4.172.057-1.239.069-1.618.069-4.782s-.012-3.543-.069-4.782c-.129-2.841-1.338-4.043-4.172-4.172-1.239-.057-1.611-.069-4.782-.069zm0 5.838a3.558 3.558 0 1 0 0 7.116 3.558 3.558 0 0 0 0-7.116zm0 5.676a2.118 2.118 0 1 1 0-4.236 2.118 2.118 0 0 1 0 4.236zm6.225-8.212a.84.84 0 1 0 0 1.68.84.84 0 0 0 0-1.68z"/></svg>
-                                        Seguir @educacaodig
-                                    </a>
-                                    <a href="#social" class="btn-slide-secondary">Ver QR Code</a>
-                                </div>
-                            </div>
-                            <div class="slide-media">
-                                <div class="slide-icon-circle">🚀</div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <!-- Seletor "Minha Turma" (salvo no navegador) -->
+            <div class="my-grade-bar" id="my-grade-bar" role="group" aria-label="Selecionar minha turma preferida">
+                <span class="my-grade-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                    Minha Turma:
+                </span>
+                <button type="button" class="my-grade-btn active" data-grade="all" aria-pressed="true">Todos</button>
+                <button type="button" class="my-grade-btn" data-grade="1" aria-pressed="false">1º Ano</button>
+                <button type="button" class="my-grade-btn" data-grade="2" aria-pressed="false">2º Ano</button>
+                <button type="button" class="my-grade-btn" data-grade="3" aria-pressed="false">3º Ano</button>
+                <button type="button" class="my-grade-btn" data-grade="4" aria-pressed="false">4º Ano</button>
+                <button type="button" class="my-grade-btn" data-grade="5" aria-pressed="false">5º Ano</button>
             </div>
-
-            <!-- Botões de Navegação Flutuantes -->
-            <button class="carousel-nav-btn carousel-prev" id="carousel-prev-btn" aria-label="Slide anterior" title="Slide anterior">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button class="carousel-nav-btn carousel-next" id="carousel-next-btn" aria-label="Próximo slide" title="Próximo slide">
-                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-
-            <!-- Rodapé com Indicadores (Dots) e Contador -->
-            <div class="carousel-footer">
-                <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Navegação dos slides">
-                    <button class="carousel-dot active" data-index="0" role="tab" aria-selected="true" aria-label="Ir para o slide 1"></button>
-                    <button class="carousel-dot" data-index="1" role="tab" aria-selected="false" aria-label="Ir para o slide 2"></button>
-                    <button class="carousel-dot" data-index="2" role="tab" aria-selected="false" aria-label="Ir para o slide 3"></button>
-                    <button class="carousel-dot" data-index="3" role="tab" aria-selected="false" aria-label="Ir para o slide 4"></button>
-                    <button class="carousel-dot" data-index="4" role="tab" aria-selected="false" aria-label="Ir para o slide 5"></button>
-                </div>
-                <div class="carousel-status" aria-live="polite">
-                    <span id="carousel-current-index">1</span> de 5
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção: Últimas Notícias e Comunicados (Layout Editorial batatais.sp.gov.br) -->
-    <section id="noticias" class="section bg-light section-news">
-        <h2 class="section-title">Últimas Notícias e Comunicados</h2>
-        <div class="section-intro">
-            <p>Acompanhe os avisos oficiais, encontros formativos, calendário de entregas e novidades da Educação Digital na rede municipal de Batatais.</p>
-        </div>
-        <div class="news-editorial-grid" id="news-editorial-grid">
-            <!-- Renderizado dinamicamente via script.js (gerenciável pelo Painel Admin) -->
         </div>
     </section>
 
@@ -560,6 +409,167 @@
         </div>
     </section>
 
+    <!-- Seção: Carrossel com Destaques -->
+    <section id="destaques" class="section section-destaques">
+        <div class="destaques-header">
+            <div class="destaques-badge">⭐ Em Evidência • Rede Municipal de Batatais</div>
+            <h2 class="section-title">Destaques da Educação Digital</h2>
+            <p class="section-intro">Acompanhe as principais novidades, recursos didáticos, mostras e ferramentas interativas para o Ensino Fundamental.</p>
+        </div>
+
+        <div class="carousel-container" id="destaques-carousel" aria-roledescription="carousel" aria-label="Carrossel de Destaques">
+            <!-- Pista dos Slides -->
+            <div class="carousel-track-wrapper">
+                <div class="carousel-track" id="carousel-track">
+
+                    <!-- Slide 1: Mostra de Atividades do Encontro Formativo -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="1 de 5">
+                        <div class="slide-card slide-theme-mostra">
+                            <div class="slide-decor-glow"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">✨ NOVO • ENCONTRO FORMATIVO</span>
+                                <h3 class="slide-title">Mostra de Atividades Pedagógicas</h3>
+                                <p class="slide-desc">Acesse a pasta oficial no Google Drive com os registros, dinâmicas, fotografias e produções compartilhadas pelos professores durante os encontros de formação em Educação Digital e Midiática.</p>
+                                <div class="slide-actions">
+                                    <a href="https://drive.google.com/drive/folders/17K0vWQ3Tig3z-Sfs5t7bcgv_N4NwkkxC?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-primary" data-mostra-link="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                                        Acessar Pasta no Drive
+                                    </a>
+                                    <a href="#mostra-atividades" class="btn-slide-secondary">Ver na Página</a>
+                                </div>
+                            </div>
+                            <div class="slide-media">
+                                <div class="slide-icon-circle">🎨</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2: Planejamentos Anuais 1º ao 5º Ano -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="2 de 5">
+                        <div class="slide-card slide-theme-planejamento">
+                            <div class="slide-decor-glow"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">📚 CURRÍCULO 2026 • EF1</span>
+                                <h3 class="slide-title">Planejamentos Pedagógicos Bimestrais</h3>
+                                <p class="slide-desc">Roteiros anuais e materiais didáticos organizados por ano e bimestre, estruturados em conformidade com as diretrizes da BNCC Computação para a rede municipal.</p>
+                                <div class="slide-actions">
+                                    <a href="#planejamentos" class="btn-slide-primary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                        Explorar Planejamentos
+                                    </a>
+                                    <a href="https://drive.google.com/file/d/1UHh3iLtP54oTOKOUK-8CGi44D_cobQwI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-secondary">Baixar Currículo PDF</a>
+                                </div>
+                            </div>
+                            <div class="slide-media">
+                                <div class="slide-icon-circle">📖</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3: Busca Interativa de Habilidades BNCC -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="3 de 5">
+                        <div class="slide-card slide-theme-bncc">
+                            <div class="slide-decor-glow"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">🔍 FERRAMENTA INTELIGENTE</span>
+                                <h3 class="slide-title">Busca Rápida de Habilidades BNCC</h3>
+                                <p class="slide-desc">Pesquise instantaneamente por código (ex: EF01CO01), ano letivo ou temas essenciais como pensamento computacional, algoritmos, segurança e cultura digital.</p>
+                                <div class="slide-actions">
+                                    <a href="#busca-bncc" class="btn-slide-primary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                                        Buscar Habilidades
+                                    </a>
+                                    <a href="#pilares" class="btn-slide-secondary">Conhecer os 3 Eixos</a>
+                                </div>
+                            </div>
+                            <div class="slide-media">
+                                <div class="slide-icon-circle">🎯</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4: Livros Didáticos & Acervo Digital -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="4 de 5">
+                        <div class="slide-card slide-theme-livros">
+                            <div class="slide-decor-glow"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">📘 PNLD & MATERIAIS DE APOIO</span>
+                                <h3 class="slide-title">Livros Didáticos e Acervo Pedagógico</h3>
+                                <p class="slide-desc">Acesse a pasta compartilhada no Google Drive com coleções didáticas e obras selecionadas para apoiar professores e estudantes do 1º ao 5º ano.</p>
+                                <div class="slide-actions">
+                                    <a href="https://drive.google.com/drive/folders/177WODrM4SrMP3Hjqtmz4akIFkQHRS0rB?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn-slide-primary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                        Abrir Pasta de Livros
+                                    </a>
+                                    <a href="#atividades" class="btn-slide-secondary">Atividades Práticas</a>
+                                </div>
+                            </div>
+                            <div class="slide-media">
+                                <div class="slide-icon-circle">💡</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5: Instagram Oficial -->
+                    <div class="carousel-slide" role="group" aria-roledescription="slide" aria-label="5 de 5">
+                        <div class="slide-card slide-theme-instagram">
+                            <div class="slide-decor-glow"></div>
+                            <div class="slide-content">
+                                <span class="slide-badge">📱 REDE MUNICIPAL • @EDUCACAODIG</span>
+                                <h3 class="slide-title">Projetos e Práticas em Sala de Aula</h3>
+                                <p class="slide-desc">Siga o perfil oficial no Instagram para acompanhar oficinas formativas, vivências desplugadas, robótica e atividades criativas das escolas municipais de Batatais.</p>
+                                <div class="slide-actions">
+                                    <a href="https://www.instagram.com/educacaodig/" target="_blank" rel="noopener noreferrer" class="btn-slide-primary btn-slide-instagram">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.415 2.175 8.796 2.163 12 2.163zm0 1.441c-3.171 0-3.543.012-4.782.069-2.834.129-4.043 1.33-4.172 4.172-.057 1.239-.069 1.618-.069 4.782s.012 3.543.069 4.782c.129 2.841 1.338 4.043 4.172 4.172 1.239.057 1.611.069 4.782.069s3.543-.012 4.782-.069c2.834-.129 4.043-1.33 4.172-4.172.057-1.239.069-1.618.069-4.782s-.012-3.543-.069-4.782c-.129-2.841-1.338-4.043-4.172-4.172-1.239-.057-1.611-.069-4.782-.069zm0 5.838a3.558 3.558 0 1 0 0 7.116 3.558 3.558 0 0 0 0-7.116zm0 5.676a2.118 2.118 0 1 1 0-4.236 2.118 2.118 0 0 1 0 4.236zm6.225-8.212a.84.84 0 1 0 0 1.68.84.84 0 0 0 0-1.68z"/></svg>
+                                        Seguir @educacaodig
+                                    </a>
+                                    <a href="#social" class="btn-slide-secondary">Ver QR Code</a>
+                                </div>
+                            </div>
+                            <div class="slide-media">
+                                <div class="slide-icon-circle">🚀</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Botões de Navegação Flutuantes -->
+            <button class="carousel-nav-btn carousel-prev" id="carousel-prev-btn" aria-label="Slide anterior" title="Slide anterior">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <button class="carousel-nav-btn carousel-next" id="carousel-next-btn" aria-label="Próximo slide" title="Próximo slide">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+
+            <!-- Rodapé com Indicadores (Dots) e Contador -->
+            <div class="carousel-footer">
+                <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Navegação dos slides">
+                    <button class="carousel-dot active" data-index="0" role="tab" aria-selected="true" aria-label="Ir para o slide 1"></button>
+                    <button class="carousel-dot" data-index="1" role="tab" aria-selected="false" aria-label="Ir para o slide 2"></button>
+                    <button class="carousel-dot" data-index="2" role="tab" aria-selected="false" aria-label="Ir para o slide 3"></button>
+                    <button class="carousel-dot" data-index="3" role="tab" aria-selected="false" aria-label="Ir para o slide 4"></button>
+                    <button class="carousel-dot" data-index="4" role="tab" aria-selected="false" aria-label="Ir para o slide 5"></button>
+                </div>
+                <div class="carousel-status" aria-live="polite">
+                    <span id="carousel-current-index">1</span> de 5
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção: Últimas Notícias e Comunicados (Layout Editorial batatais.sp.gov.br) -->
+    <section id="noticias" class="section bg-light section-news">
+        <h2 class="section-title">Últimas Notícias e Comunicados</h2>
+        <div class="section-intro">
+            <p>Acompanhe os avisos oficiais, encontros formativos, calendário de entregas e novidades da Educação Digital na rede municipal de Batatais.</p>
+        </div>
+        <div class="news-editorial-grid" id="news-editorial-grid">
+            <!-- Renderizado dinamicamente via script.js (gerenciável pelo Painel Admin) -->
+        </div>
+    </section>
+
     <!-- Mostra de Atividades do Encontro Formativo -->
     <section id="mostra-atividades" class="section">
         <h2 class="section-title">🎨 Mostra de Atividades</h2>
@@ -596,6 +606,7 @@
         <div class="cards-grid video-cards-grid">
             <a href="https://www.youtube.com/watch?v=4En8ISFWTjs&list=PLmYgSblYLMBqBW2o_P7EwDQXI-suXEhf4&index=2" target="_blank" rel="noopener noreferrer" class="card video-card">
                 <div class="video-card-thumb">
+                    <img src="https://i.ytimg.com/vi/4En8ISFWTjs/hqdefault.jpg" alt="Capa do vídeo Introdução à BNCC Computação" class="video-thumb-img" width="480" height="360" loading="lazy" decoding="async">
                     <span class="video-play-btn">▶</span>
                     <span class="video-badge">Vídeo Aula • YouTube</span>
                 </div>
@@ -607,6 +618,7 @@
             </a>
             <a href="https://www.youtube.com/watch?v=SITbRK0szEI&t=122" target="_blank" rel="noopener noreferrer" class="card video-card">
                 <div class="video-card-thumb">
+                    <img src="https://i.ytimg.com/vi/SITbRK0szEI/hqdefault.jpg" alt="Capa do vídeo Pensamento Computacional na Prática" class="video-thumb-img" width="480" height="360" loading="lazy" decoding="async">
                     <span class="video-play-btn">▶</span>
                     <span class="video-badge">Prática Pedagógica</span>
                 </div>
@@ -618,6 +630,7 @@
             </a>
             <a href="https://www.youtube.com/watch?v=kHgD09bk6DQ&t=4" target="_blank" rel="noopener noreferrer" class="card video-card">
                 <div class="video-card-thumb">
+                    <img src="https://i.ytimg.com/vi/kHgD09bk6DQ/hqdefault.jpg" alt="Capa do vídeo Cidadania Digital e Segurança Online" class="video-thumb-img" width="480" height="360" loading="lazy" decoding="async">
                     <span class="video-play-btn">▶</span>
                     <span class="video-badge">Cidadania & Ética</span>
                 </div>
@@ -629,6 +642,7 @@
             </a>
             <a href="https://www.youtube.com/watch?v=4En8ISFWTjs" target="_blank" rel="noopener noreferrer" class="card video-card">
                 <div class="video-card-thumb">
+                    <img src="https://i.ytimg.com/vi/4En8ISFWTjs/hqdefault.jpg" alt="Capa do vídeo IA e o Futuro da Educação" class="video-thumb-img" width="480" height="360" loading="lazy" decoding="async">
                     <span class="video-play-btn">▶</span>
                     <span class="video-badge">Inovação & IA</span>
                 </div>
@@ -640,6 +654,7 @@
             </a>
             <a href="https://www.youtube.com/watch?v=kHgD09bk6DQ" target="_blank" rel="noopener noreferrer" class="card video-card">
                 <div class="video-card-thumb">
+                    <img src="https://i.ytimg.com/vi/kHgD09bk6DQ/hqdefault.jpg" alt="Capa do vídeo Programação para Iniciantes" class="video-thumb-img" width="480" height="360" loading="lazy" decoding="async">
                     <span class="video-play-btn">▶</span>
                     <span class="video-badge">Programação & Lógica</span>
                 </div>
@@ -678,14 +693,22 @@
                 <button type="button" class="bncc-chip chip-eixo" data-filter="Cultura Digital">Cultura Digital</button>
             </div>
 
-            <div class="bncc-search-stats" id="bncc-search-stats">
-                Mostrando <strong id="bncc-count-visible">41</strong> de <strong id="bncc-count-total">41</strong> habilidades oficiais da BNCC Computação (1º ao 5º Ano)
+            <div class="bncc-stats-row">
+                <div class="bncc-search-stats" id="bncc-search-stats">
+                    Mostrando <strong id="bncc-count-visible">41</strong> de <strong id="bncc-count-total">41</strong> habilidades oficiais da BNCC Computação (1º ao 5º Ano)
+                </div>
+                <button type="button" class="btn-bncc-print" id="bncc-print-btn" title="Imprimir habilidades filtradas para o plano de aula">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    Imprimir Seleção
+                </button>
             </div>
         </div>
 
         <div class="bncc-cards-grid" id="bncc-cards-grid">
             <!-- Renderizado dinamicamente via script.js -->
         </div>
+
+        <nav class="bncc-pagination" id="bncc-pagination" aria-label="Paginação das habilidades BNCC"></nav>
     </section>
 
     <!-- O que é a Educação Digital e Midiática -->
@@ -737,17 +760,17 @@
         <h2 class="section-title">📌 Os Eixos Principais da EDM</h2>
         <div class="cards-grid">
             <div class="card">
-                <span class="card-icon" role="img" aria-label="Pensamento Computacional">💻</span>
+                <span class="card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
                 <h3>Pensamento Computacional</h3>
                 <p>Resolução de problemas lógicos, criação de algoritmos e compreensão da lógica por trás das máquinas e sistemas automatizados.</p>
             </div>
             <div class="card">
-                <span class="card-icon" role="img" aria-label="Mundo Digital">🌐</span>
+                <span class="card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
                 <h3>Mundo Digital</h3>
                 <p>Entendimento do funcionamento da rede, segurança de dados, conectividade e respeito às leis no ambiente virtual (como o ECA Digital).</p>
             </div>
             <div class="card">
-                <span class="card-icon" role="img" aria-label="Cultura Digital e Letramento Midiático">🛡️</span>
+                <span class="card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
                 <h3>Cultura Digital &amp; Letramento Midiático</h3>
                 <p>Capacidade de analisar notícias criticamente, combater a desinformação (fake news), reconhecer bolhas de algoritmos e interagir de forma cidadã.</p>
             </div>
@@ -768,17 +791,17 @@
         <h2 class="section-title">💡 Por que ela é importante nas escolas?</h2>
         <div class="cards-grid">
             <div class="card">
-                <span class="card-icon" role="img" aria-label="Cidadania Ativa">🛡️</span>
+                <span class="card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
                 <h3>Cidadania Ativa</h3>
                 <p>Ajuda o aluno a navegar na internet com discernimento, evitando golpes, armadilhas digitais e a disseminação de conteúdos falsos.</p>
             </div>
             <div class="card">
-                <span class="card-icon" role="img" aria-label="Uso Pedagógico">📱</span>
+                <span class="card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></span>
                 <h3>Uso Pedagógico</h3>
                 <p>Orienta professores a utilizarem tablets, computadores e vídeos como ferramentas reais de apoio ao aprendizado, superando a mera distração.</p>
             </div>
             <div class="card">
-                <span class="card-icon" role="img" aria-label="Ética e Empatia">🤝</span>
+                <span class="card-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
                 <h3>Ética e Empatia</h3>
                 <p>Promove debates essenciais sobre cyberbullying, privacidade de dados e o uso responsável de ferramentas como a Inteligência Artificial.</p>
             </div>
@@ -856,7 +879,7 @@
         <div class="social-showcase-card">
             <div class="social-qr-box">
                 <div class="qr-glow-wrapper">
-                    <img src="qrcode.png" alt="QR Code do Instagram da Educação Digital" class="qrcode-img" loading="lazy">
+                    <img src="qrcode.png" alt="QR Code do Instagram da Educação Digital" class="qrcode-img" width="250" height="250" loading="lazy" decoding="async">
                 </div>
                 <span class="qr-scan-badge">📱 Aponte a câmera do celular</span>
             </div>
@@ -887,14 +910,14 @@
         <h2 class="section-title">Realização e Apoio</h2>
         <div class="partners-grid">
             <div class="partner-card">
-                <div class="partner-icon">🏛️</div>
+                <div class="partner-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
                 <div class="partner-info">
                     <h3>Prefeitura Municipal</h3>
                     <p>Batatais - SP</p>
                 </div>
             </div>
             <div class="partner-card">
-                <div class="partner-icon">🎓</div>
+                <div class="partner-icon svg-icon-wrap" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
                 <div class="partner-info">
                     <h3>Secretaria de Educação</h3>
                     <p>Rede Municipal de Ensino</p>
@@ -902,6 +925,8 @@
             </div>
         </div>
     </section>
+
+    </main>
 
     <footer class="footer-institucional">
         <div class="footer-grid">
@@ -939,7 +964,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                     </a>
                 </div>
-                <div style="margin-top: 1.25rem;">
+                <div class="mt-4">
                     <button class="btn-admin-access" id="open-admin-login-btn" title="Área Administrativa de Gestão de Links">⚙️ Gestão de Links (Admin)</button>
                 </div>
             </div>
@@ -952,13 +977,31 @@
         </div>
     </footer>
 
+    <!-- Command Palette Global (Ctrl+K) -->
+    <div class="admin-modal-overlay" id="cmd-palette-modal" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" aria-hidden="true">
+        <div class="admin-modal-box cmd-palette-box">
+            <div class="cmd-palette-header">
+                <span id="cmd-palette-title" class="visually-hidden">Busca rápida global do portal</span>
+                <svg class="cmd-search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="cmd-palette-input" class="cmd-palette-input" placeholder="Buscar habilidades BNCC (ex: EF01CO01), planejamentos, notícias..." autocomplete="off">
+                <button type="button" class="admin-modal-close cmd-close-btn" id="cmd-palette-close" aria-label="Fechar busca rápida">&times;</button>
+            </div>
+            <div class="cmd-palette-results" id="cmd-palette-results" role="listbox" aria-label="Resultados da busca"></div>
+            <div class="cmd-palette-footer">
+                <span><kbd>↑</kbd> <kbd>↓</kbd> Navegar</span>
+                <span><kbd>Enter</kbd> Abrir</span>
+                <span><kbd>Esc</kbd> Fechar</span>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal de Login Admin -->
-    <div class="admin-modal-overlay" id="admin-login-modal" aria-hidden="true">
+    <div class="admin-modal-overlay" id="admin-login-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" aria-hidden="true">
         <div class="admin-modal-box admin-login-box">
-            <button class="admin-modal-close" id="admin-login-close">&times;</button>
+            <button type="button" class="admin-modal-close" id="admin-login-close" aria-label="Fechar janela de login">&times;</button>
             <div class="admin-modal-header">
                 <span class="admin-modal-icon">🔐</span>
-                <h3>Área Administrativa</h3>
+                <h3 id="admin-login-title">Área Administrativa</h3>
                 <p>Digite a senha de acesso para gerenciar os links do portal.</p>
             </div>
             <form id="admin-login-form">
@@ -966,7 +1009,7 @@
                     <label for="admin-password">Senha de Acesso</label>
                     <input type="password" id="admin-password" placeholder="Digite a senha..." required>
                 </div>
-                <div id="admin-login-error" class="admin-error-msg" style="display: none;">Senha incorreta. Tente novamente.</div>
+                <div id="admin-login-error" class="admin-error-msg is-hidden">Senha incorreta. Tente novamente.</div>
                 <div class="admin-modal-actions">
                     <button type="button" class="btn-admin-cancel" id="admin-login-cancel-btn">Cancelar</button>
                     <button type="submit" class="btn-admin-primary">Acessar Painel</button>
@@ -976,14 +1019,14 @@
     </div>
 
     <!-- Modal do Painel Administrativo -->
-    <div class="admin-modal-overlay" id="admin-dashboard-modal" aria-hidden="true">
+    <div class="admin-modal-overlay" id="admin-dashboard-modal" role="dialog" aria-modal="true" aria-labelledby="admin-dashboard-title" aria-hidden="true">
         <div class="admin-modal-box admin-dashboard-box">
             <div class="admin-dashboard-header">
                 <div>
-                    <h2>⚙️ Painel de Gestão de Links</h2>
+                    <h2 id="admin-dashboard-title">⚙️ Painel de Gestão de Links</h2>
                     <p>Cadastre e gerencie os links do Google Drive para Planejamentos e Atividades.</p>
                 </div>
-                <button class="admin-modal-close" id="admin-dashboard-close">&times;</button>
+                <button type="button" class="admin-modal-close" id="admin-dashboard-close" aria-label="Fechar painel administrativo">&times;</button>
             </div>
 
             <div class="admin-dashboard-content">
@@ -995,21 +1038,21 @@
                 </div>
 
                 <!-- Painel Especial: Gestão da Mostra e Notícias (oculto por padrão) -->
-                <div id="admin-portal-panel" style="display: none;">
-                    <form id="admin-mostra-form" class="admin-card-form" style="margin-bottom: 1.5rem;">
-                        <h3 style="margin-bottom: 0.75rem;">🎨 Link da Mostra de Atividades (Encontro Formativo)</h3>
-                        <p style="font-size: 0.85rem; opacity: 0.8; margin-bottom: 1rem;">Atualiza automaticamente o botão da seção Mostra de Atividades, o acesso rápido e o Slide 1 do Carrossel.</p>
+                <div id="admin-portal-panel" class="is-hidden">
+                    <form id="admin-mostra-form" class="admin-card-form mb-4">
+                        <h3 class="mb-3">🎨 Link da Mostra de Atividades (Encontro Formativo)</h3>
+                        <p class="modal-desc">Atualiza automaticamente o botão da seção Mostra de Atividades, o acesso rápido e o Slide 1 do Carrossel.</p>
                         <div class="admin-form-group admin-full-width">
                             <label for="admin-mostra-url">URL da Pasta no Google Drive</label>
-                            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                                <input type="url" id="admin-mostra-url" placeholder="https://drive.google.com/drive/folders/..." style="flex: 1 1 280px;" required>
+                            <div class="input-row">
+                                <input type="url" id="admin-mostra-url" placeholder="https://drive.google.com/drive/folders/..." class="input-flex" required>
                                 <button type="submit" class="btn-admin-primary">💾 Salvar Link da Mostra</button>
                             </div>
                         </div>
                     </form>
 
-                    <form id="admin-news-form" class="admin-card-form" style="margin-bottom: 1.5rem;">
-                        <h3 style="margin-bottom: 0.75rem;">📰 Publicar Nova Notícia / Comunicado</h3>
+                    <form id="admin-news-form" class="admin-card-form mb-4">
+                        <h3 class="mb-3">📰 Publicar Nova Notícia / Comunicado</h3>
                         <div class="admin-form-grid">
                             <div class="admin-form-group">
                                 <label for="admin-news-category">Categoria</label>
@@ -1039,7 +1082,7 @@
                     </form>
 
                     <div class="admin-matrix-card">
-                        <strong style="display: block; margin-bottom: 0.75rem;">📋 Notícias Publicadas no Portal:</strong>
+                        <strong class="block-label mb-3">📋 Notícias Publicadas no Portal:</strong>
                         <div id="admin-news-list"></div>
                     </div>
                 </div>
@@ -1059,9 +1102,9 @@
 
                 <!-- Matriz de Cobertura Visual de Links (Grade 6x4) -->
                 <div class="admin-matrix-card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.8rem;">
+                    <div class="flex-between mb-3">
                         <strong>🗺️ Matriz de Cobertura de Links (Clique em um bimestre para cadastrar):</strong>
-                        <span style="font-size: 0.82rem; color: var(--text-color); opacity: 0.8;">🟢 Cadastrado | 🔴 Faltando</span>
+                        <span class="muted-meta">🟢 Cadastrado | 🔴 Faltando</span>
                     </div>
 
                     <!-- Grade Interativa de Séries x Bimestres -->
@@ -1077,8 +1120,8 @@
 
                 <!-- Formulário de Edição/Adição de Link -->
                 <form id="admin-material-form" class="admin-card-form">
-                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
-                        <h3 id="admin-form-title" style="margin: 0;">➕ Inserir / Atualizar Link</h3>
+                    <div class="flex-between mb-4">
+                        <h3 id="admin-form-title" class="m-0">➕ Inserir / Atualizar Link</h3>
                         <div id="admin-form-status-feedback"></div>
                     </div>
                     <input type="hidden" id="admin-material-id">
@@ -1116,8 +1159,8 @@
 
                         <div class="admin-form-group admin-full-width">
                             <label for="admin-drive-url">URL do Google Drive / Docs (Deixe em branco para remover)</label>
-                            <div style="display: flex; gap: 0.5rem;">
-                                <input type="url" id="admin-drive-url" placeholder="https://docs.google.com/document/d/... ou deixe em branco para limpar" style="flex-grow: 1;">
+                            <div class="input-row">
+                                <input type="url" id="admin-drive-url" placeholder="https://docs.google.com/document/d/... ou deixe em branco para limpar" class="input-flex">
                                 <button type="button" class="btn-admin-secondary" id="admin-test-link-btn" title="Abrir URL em nova aba para testar">🔗 Testar Link</button>
                             </div>
                         </div>
@@ -1133,14 +1176,14 @@
                 <div class="admin-backup-bar">
                     <div>
                         <strong>🛠️ Ferramentas Avançadas:</strong>
-                        <span style="font-size: 0.85rem; color: #666; display: block;">Exportação, importação em lote e configurações de segurança.</span>
+                        <span class="muted-meta block-label">Exportação, importação em lote e configurações de segurança.</span>
                     </div>
                     <div class="admin-backup-buttons">
                         <button type="button" class="btn-admin-secondary" id="admin-batch-modal-btn">⚡ Colar em Lote</button>
                         <button type="button" class="btn-admin-secondary" id="admin-export-html-btn">📋 Exportar HTML</button>
                         <button type="button" class="btn-admin-secondary" id="admin-export-json-btn">📥 Backup JSON</button>
                         <button type="button" class="btn-admin-secondary" id="admin-import-json-btn">📤 Importar JSON</button>
-                        <input type="file" id="admin-import-file-input" accept=".json" style="display: none;">
+                        <input type="file" id="admin-import-file-input" accept=".json" class="is-hidden">
                         <button type="button" class="btn-admin-secondary" id="admin-change-password-btn">🔐 Alterar Senha</button>
                         <button type="button" class="btn-admin-danger" id="admin-reset-default-btn">🔄 Padrão Original</button>
                     </div>
@@ -1151,13 +1194,13 @@
     </div>
 
     <!-- Modal Exportar Código HTML -->
-    <div class="admin-modal-overlay" id="admin-html-modal" aria-hidden="true">
-        <div class="admin-modal-box" style="max-width: 700px; padding: 2rem;">
-            <button class="admin-modal-close" id="admin-html-close">&times;</button>
-            <h3>📋 Código HTML Gerado para o Repositório</h3>
-            <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Copie este código para substituir a seção <code>#planejamentos</code> em index.html se desejar atualizar os arquivos permanentemente.</p>
-            <textarea id="admin-html-code-area" style="width: 100%; height: 250px; font-family: monospace; font-size: 0.82rem; padding: 1rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-light); color: var(--text-color);" readonly></textarea>
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
+    <div class="admin-modal-overlay" id="admin-html-modal" role="dialog" aria-modal="true" aria-labelledby="admin-html-title" aria-hidden="true">
+        <div class="admin-modal-box modal-box-lg">
+            <button type="button" class="admin-modal-close" id="admin-html-close" aria-label="Fechar janela de exportação HTML">&times;</button>
+            <h3 id="admin-html-title">📋 Código HTML Gerado para o Repositório</h3>
+            <p class="modal-desc">Copie este código para substituir a seção <code>#planejamentos</code> em index.html se desejar atualizar os arquivos permanentemente.</p>
+            <textarea id="admin-html-code-area" class="code-textarea" readonly></textarea>
+            <div class="modal-actions-end">
                 <button type="button" class="btn-admin-cancel" id="admin-html-cancel-btn">Fechar</button>
                 <button type="button" class="btn-admin-primary" id="admin-copy-html-btn">Copiar Código HTML</button>
             </div>
@@ -1165,13 +1208,13 @@
     </div>
 
     <!-- Modal Colar em Lote -->
-    <div class="admin-modal-overlay" id="admin-batch-modal" aria-hidden="true">
-        <div class="admin-modal-box" style="max-width: 650px; padding: 2rem;">
-            <button class="admin-modal-close" id="admin-batch-close">&times;</button>
-            <h3>⚡ Preenchimento de Links em Lote</h3>
-            <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Selecione a série e cole até 4 URLs do Google Drive (uma por linha) para cadastrar os 4 bimestres de uma só vez.</p>
+    <div class="admin-modal-overlay" id="admin-batch-modal" role="dialog" aria-modal="true" aria-labelledby="admin-batch-title" aria-hidden="true">
+        <div class="admin-modal-box modal-box-md">
+            <button type="button" class="admin-modal-close" id="admin-batch-close" aria-label="Fechar janela de links em lote">&times;</button>
+            <h3 id="admin-batch-title">⚡ Preenchimento de Links em Lote</h3>
+            <p class="modal-desc">Selecione a série e cole até 4 URLs do Google Drive (uma por linha) para cadastrar os 4 bimestres de uma só vez.</p>
             
-            <div class="admin-form-group" style="margin-bottom: 1rem;">
+            <div class="admin-form-group mb-4">
                 <label for="admin-batch-select-ano">Selecione a Série</label>
                 <select id="admin-batch-select-ano">
                     <option value="1">1º Ano (EF1)</option>
@@ -1185,10 +1228,10 @@
             
             <div class="admin-form-group">
                 <label for="admin-batch-urls-area">URLs (uma por linha para 1º, 2º, 3º e 4º Bimestres)</label>
-                <textarea id="admin-batch-urls-area" placeholder="https://docs.google.com/... (1º Bimestre)&#10;https://docs.google.com/... (2º Bimestre)&#10;https://docs.google.com/... (3º Bimestre)&#10;https://docs.google.com/... (4º Bimestre)" style="width: 100%; height: 160px; font-family: monospace; font-size: 0.88rem; padding: 0.8rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-light); color: var(--text-color);"></textarea>
+                <textarea id="admin-batch-urls-area" placeholder="https://docs.google.com/... (1º Bimestre)&#10;https://docs.google.com/... (2º Bimestre)&#10;https://docs.google.com/... (3º Bimestre)&#10;https://docs.google.com/... (4º Bimestre)" class="code-textarea code-textarea-sm"></textarea>
             </div>
 
-            <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
+            <div class="modal-actions-end">
                 <button type="button" class="btn-admin-cancel" id="admin-batch-cancel-btn">Cancelar</button>
                 <button type="button" class="btn-admin-primary" id="admin-batch-save-btn">Salvar 4 Bimestres</button>
             </div>
@@ -1196,11 +1239,11 @@
     </div>
 
     <!-- Modal Alterar Senha -->
-    <div class="admin-modal-overlay" id="admin-password-modal" aria-hidden="true">
-        <div class="admin-modal-box" style="max-width: 420px; padding: 2rem;">
-            <button class="admin-modal-close" id="admin-password-close">&times;</button>
-            <h3>🔐 Alterar Senha Administrativa</h3>
-            <form id="admin-change-password-form" style="margin-top: 1rem;">
+    <div class="admin-modal-overlay" id="admin-password-modal" role="dialog" aria-modal="true" aria-labelledby="admin-password-title" aria-hidden="true">
+        <div class="admin-modal-box modal-box-sm">
+            <button type="button" class="admin-modal-close" id="admin-password-close" aria-label="Fechar janela de alteração de senha">&times;</button>
+            <h3 id="admin-password-title">🔐 Alterar Senha Administrativa</h3>
+            <form id="admin-change-password-form" class="mt-4">
                 <div class="admin-form-group">
                     <label for="admin-new-password">Nova Senha</label>
                     <input type="password" id="admin-new-password" placeholder="Digite a nova senha..." required>
@@ -1209,8 +1252,8 @@
                     <label for="admin-confirm-password">Confirme a Nova Senha</label>
                     <input type="password" id="admin-confirm-password" placeholder="Repita a nova senha..." required>
                 </div>
-                <div id="admin-password-error" class="admin-error-msg" style="display: none;">As senhas não coincidem.</div>
-                <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
+                <div id="admin-password-error" class="admin-error-msg is-hidden">As senhas não coincidem.</div>
+                <div class="modal-actions-end">
                     <button type="button" class="btn-admin-cancel" id="admin-password-cancel-btn">Cancelar</button>
                     <button type="submit" class="btn-admin-primary">Salvar Nova Senha</button>
                 </div>
@@ -1236,7 +1279,7 @@
     </script>
 
     <!-- Link para o arquivo JavaScript -->
-    <script src="script.js" defer></script>
+    <script type="module" src="js/main.js"></script>
 
 </body>
 </html>

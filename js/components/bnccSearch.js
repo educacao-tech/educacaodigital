@@ -1,0 +1,209 @@
+import { BNCC_HABILIDADES } from '../data/bnccSkills.js';
+import { escapeHtml } from '../utils/security.js';
+import { copyToClipboard } from './toast.js';
+
+const BNCC_PAGE_SIZE = 9;
+
+export function initBnccSearch() {
+    const bnccSearchInput = document.getElementById('bncc-search-input');
+    const bnccSearchClear = document.getElementById('bncc-search-clear');
+    const bnccCardsGrid = document.getElementById('bncc-cards-grid');
+    const bnccFilterChips = document.getElementById('bncc-filter-chips');
+    const bnccCountVisible = document.getElementById('bncc-count-visible');
+    const bnccCountTotal = document.getElementById('bncc-count-total');
+    const bnccPagination = document.getElementById('bncc-pagination');
+    const bnccPrintBtn = document.getElementById('bncc-print-btn');
+
+    if (!bnccCardsGrid) return;
+
+    let activeFilter = 'all';
+    let currentPage = 1;
+    let lastFiltered = BNCC_HABILIDADES;
+
+    const renderPagination = (totalItems) => {
+        if (!bnccPagination) return;
+        const totalPages = Math.ceil(totalItems / BNCC_PAGE_SIZE);
+        if (totalPages <= 1) {
+            bnccPagination.innerHTML = '';
+            bnccPagination.style.display = 'none';
+            return;
+        }
+        bnccPagination.style.display = 'flex';
+
+        let htmlBtns = `<button type="button" class="bncc-page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? 'disabled' : ''} aria-label="Página anterior">← Anterior</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+            const activeClass = p === currentPage ? ' active' : '';
+            const ariaCurrent = p === currentPage ? ' aria-current="page"' : '';
+            htmlBtns += `<button type="button" class="bncc-page-btn${activeClass}" data-page="${p}"${ariaCurrent}>${p}</button>`;
+        }
+        htmlBtns += `<button type="button" class="bncc-page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? 'disabled' : ''} aria-label="Próxima página">Próxima →</button>`;
+
+        bnccPagination.innerHTML = htmlBtns;
+        bnccPagination.querySelectorAll('.bncc-page-btn:not([disabled])').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetPage = Number(btn.getAttribute('data-page'));
+                if (targetPage >= 1 && targetPage <= totalPages) {
+                    currentPage = targetPage;
+                    renderCards();
+                    const section = document.getElementById('busca-bncc');
+                    if (section) {
+                        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                        section.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+                    }
+                }
+            });
+        });
+    };
+
+    const renderCards = () => {
+        const query = (bnccSearchInput ? bnccSearchInput.value : '').toLowerCase().trim();
+        const filtered = BNCC_HABILIDADES.filter(item => {
+            const matchesFilter = activeFilter === 'all' || item.ano === activeFilter || item.eixo === activeFilter;
+            if (!matchesFilter) return false;
+            if (!query) return true;
+            return (
+                item.codigo.toLowerCase().includes(query) ||
+                item.ano.toLowerCase().includes(query) ||
+                item.eixo.toLowerCase().includes(query) ||
+                item.descricao.toLowerCase().includes(query) ||
+                item.exemplo.toLowerCase().includes(query)
+            );
+        });
+
+        if (bnccCountTotal) bnccCountTotal.textContent = String(BNCC_HABILIDADES.length);
+        if (bnccCountVisible) bnccCountVisible.textContent = String(filtered.length);
+        lastFiltered = filtered;
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / BNCC_PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = 1;
+
+        if (filtered.length === 0) {
+            renderPagination(0);
+            bnccCardsGrid.innerHTML = `
+                <div style="grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; background: var(--white); border-radius: var(--radius-lg); border: 1px dashed var(--border-color);">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 0.5rem;">🔍</span>
+                    <h3 style="margin-bottom: 0.5rem;">Nenhuma habilidade encontrada</h3>
+                    <p style="color: #64748b; font-size: 0.9rem;">Tente pesquisar por outros termos como "EF01CO01", "algoritmos", "segurança" ou selecione outro ano.</p>
+                </div>
+            `;
+            return;
+        }
+
+        const startIdx = (currentPage - 1) * BNCC_PAGE_SIZE;
+        const paginated = filtered.slice(startIdx, startIdx + BNCC_PAGE_SIZE);
+        renderPagination(filtered.length);
+
+        bnccCardsGrid.innerHTML = paginated.map(item => `
+            <div class="bncc-skill-card">
+                <div>
+                    <div class="bncc-card-header">
+                        <span class="bncc-code-tag">${escapeHtml(item.icone)} ${escapeHtml(item.codigo)}</span>
+                        <span class="bncc-ano-tag">${escapeHtml(item.ano)}</span>
+                    </div>
+                    <div class="bncc-eixo-badge">
+                        <span>• ${escapeHtml(item.eixo)}</span>
+                    </div>
+                    <h4>${escapeHtml(item.descricao)}</h4>
+                    <div class="bncc-skill-exemplo">
+                        <strong>💡 Exemplo prático:</strong> ${escapeHtml(item.exemplo)}
+                    </div>
+                </div>
+                <div class="bncc-card-footer" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-copy-code" data-copy-text="${escapeHtml(item.codigo)}" title="Copiar apenas o código">
+                        📋 Código
+                    </button>
+                    <button type="button" class="btn-copy-code btn-copy-full" data-copy-text="${escapeHtml(item.codigo + ' - ' + item.descricao)}" title="Copiar código e descrição completa para o plano de aula">
+                        📝 Copiar Habilidade
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        bnccCardsGrid.querySelectorAll('.btn-copy-code').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const buttonEl = e.currentTarget;
+                const copyText = buttonEl.getAttribute('data-copy-text');
+                if (copyText) {
+                    copyToClipboard(copyText, 'Habilidade copiada para o plano de aula!');
+                    const originalText = buttonEl.innerHTML;
+                    buttonEl.innerHTML = '✅ Copiado!';
+                    buttonEl.style.background = '#16a34a';
+                    buttonEl.style.color = '#ffffff';
+                    setTimeout(() => {
+                        buttonEl.innerHTML = originalText;
+                        buttonEl.style.background = '';
+                        buttonEl.style.color = '';
+                    }, 1800);
+                }
+            });
+        });
+    };
+
+    if (bnccSearchInput) {
+        bnccSearchInput.addEventListener('input', () => {
+            if (bnccSearchClear) bnccSearchClear.style.display = bnccSearchInput.value.length > 0 ? 'block' : 'none';
+            currentPage = 1;
+            renderCards();
+        });
+    }
+
+    if (bnccSearchClear) {
+        bnccSearchClear.addEventListener('click', () => {
+            if (bnccSearchInput) bnccSearchInput.value = '';
+            bnccSearchClear.style.display = 'none';
+            currentPage = 1;
+            renderCards();
+            if (bnccSearchInput) bnccSearchInput.focus();
+        });
+    }
+
+    if (bnccFilterChips) {
+        bnccFilterChips.addEventListener('click', (e) => {
+            const chip = e.target.closest('.bncc-chip');
+            if (!chip) return;
+            bnccFilterChips.querySelectorAll('.bncc-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            activeFilter = chip.getAttribute('data-filter') || 'all';
+            currentPage = 1;
+            renderCards();
+        });
+    }
+
+    if (bnccPrintBtn) {
+        bnccPrintBtn.addEventListener('click', () => {
+            const printWin = window.open('', '_blank', 'width=900,height=700');
+            if (!printWin) return;
+            const filterLabel = activeFilter === 'all' ? 'Todos os Anos (1º ao 5º Ano EF1)' : activeFilter;
+            const rowsHtml = lastFiltered.map(item => `
+                <div class="skill">
+                    <div class="meta"><strong>${escapeHtml(item.codigo)}</strong> • ${escapeHtml(item.ano)} • ${escapeHtml(item.eixo)}</div>
+                    <p class="desc">${escapeHtml(item.descricao)}</p>
+                    <p class="ex"><em>Exemplo prático:</em> ${escapeHtml(item.exemplo)}</p>
+                </div>
+            `).join('');
+
+            printWin.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><title>Habilidades BNCC Computação — Batatais</title>
+            <style>
+                body { font-family: Arial, sans-serif; color: #1f2937; padding: 24px; line-height: 1.5; }
+                header { border-bottom: 3px solid #383d7f; padding-bottom: 12px; margin-bottom: 18px; }
+                h1 { font-size: 18px; color: #383d7f; margin: 0 0 4px; text-transform: uppercase; }
+                .sub { font-size: 12px; color: #4d4d4d; margin: 0; }
+                .skill { border: 1px solid #dadada; border-left: 4px solid #913032; border-radius: 6px; padding: 10px 14px; margin-bottom: 10px; page-break-inside: avoid; }
+                .meta { font-size: 12px; color: #383d7f; margin-bottom: 4px; }
+                .desc { font-size: 13px; margin: 0 0 4px; }
+                .ex { font-size: 12px; color: #4d4d4d; margin: 0; }
+            </style></head><body>
+            <header>
+                <h1>Prefeitura Municipal de Batatais — Educação Digital e Midiática</h1>
+                <p class="sub">BNCC Computação • Filtro: ${escapeHtml(filterLabel)} • Total: ${lastFiltered.length} habilidade(s)</p>
+            </header>
+            ${rowsHtml}
+            </body></html>`);
+            printWin.document.close();
+            printWin.focus();
+            printWin.print();
+        });
+    }
+
+    renderCards();
+}

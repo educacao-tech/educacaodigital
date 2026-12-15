@@ -1,0 +1,18 @@
+{
+  "name": "EduMídia — Educação Digital e Midiática de Batatais",
+  "short_name": "EduMídia",
+  "description": "Portal de Educação Digital e Midiática da Rede Municipal de Batatais — Planejamentos, Atividades e BNCC Computação (1º ao 5º Ano EF1).",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#383d7f",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
