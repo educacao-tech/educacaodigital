@@ -4563,3 +4563,123 @@ html[data-contrast="high"] .bncc-page-btn.active {
         opacity: 0.75;
     }
 }
+
+
+@layer theme-batatais {
+    /* Foco unificado institucional (WCAG 2.2) */
+    :focus-visible {
+        outline: 2px solid #4169ba;
+        outline-offset: 2px;
+        box-shadow: 0 0 0 4px rgba(65, 105, 186, 0.22);
+        border-radius: 6px;
+    }
+
+    /* Ritmo e separação sutil entre seções alternadas */
+    .section.bg-light {
+        border-top: 1px solid rgba(56, 61, 127, 0.08);
+        border-bottom: 1px solid rgba(56, 61, 127, 0.08);
+    }
+    html[data-theme="dark"] .section.bg-light {
+        border-top-color: rgba(255, 255, 255, 0.06);
+        border-bottom-color: rgba(255, 255, 255, 0.06);
+    }
+
+    /* Sombras multicamadas suaves estilo Apple / Stripe */
+    .card,
+    .news-card,
+    .glossary-card,
+    .bncc-skill-card,
+    .video-card,
+    .inclusao-card,
+    .partner-card,
+    .social-showcase-card {
+        border-radius: 12px;
+        box-shadow: 0 1px 2px rgba(1, 44, 61, 0.04), 0 6px 18px rgba(56, 61, 127, 0.06);
+    }
+
+    .card:hover,
+    .news-card:hover,
+    .glossary-card:hover,
+    .bncc-skill-card:hover,
+    .video-card:hover,
+    .inclusao-card:hover,
+    .partner-card:hover {
+        box-shadow: 0 4px 10px rgba(1, 44, 61, 0.06), 0 14px 32px rgba(56, 61, 127, 0.12);
+    }
+
+    /* Cards BNCC: código de cor por eixo + rodapé de botões alinhado */
+    .bncc-skill-card {
+        border-top: 3px solid #383d7f;
+    }
+    .bncc-skill-card[data-eixo="pc"] {
+        border-top-color: #383d7f;
+    }
+    .bncc-skill-card[data-eixo="md"] {
+        border-top-color: #0284c7;
+    }
+    .bncc-skill-card[data-eixo="cd"] {
+        border-top-color: #913032;
+    }
+    .bncc-card-actions {
+        align-items: center;
+    }
+    .bncc-card-actions .btn-select-plan,
+    .bncc-card-actions .btn-copy-code {
+        height: 34px;
+        padding: 0 0.72rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        font-size: 0.74rem;
+        border-radius: 8px;
+    }
+
+    /* Barra de progresso de 6s no Carrossel */
+    .carousel-track-wrapper {
+        position: relative;
+    }
+    .carousel-progress-track {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.18);
+        z-index: 6;
+    }
+    .carousel-progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #ffffff 0%, #c1e3fe 100%);
+    }
+    .carousel-progress-fill.is-running {
+        animation: carousel-progress 6s linear forwards;
+    }
+    .carousel-progress-fill.is-paused {
+        animation-play-state: paused;
+    }
+    @keyframes carousel-progress {
+        from { width: 0%; }
+        to { width: 100%; }
+    }
+
+    /* Ícones vetoriais brancos dentro dos círculos do Carrossel */
+    .slide-icon-circle {
+        color: #ffffff;
+    }
+
+    /* Polimento da seção Inclusão e Social */
+    .inclusao-icon-box {
+        background: #f4f5fb;
+        border: 1px solid rgba(56, 61, 127, 0.14);
+        border-radius: 12px;
+    }
+    html[data-theme="dark"] .inclusao-icon-box {
+        background: #1b2236;
+        border-color: rgba(107, 115, 201, 0.28);
+    }
+    .social-showcase-card {
+        border: 1px solid var(--border-color);
+    }
+}

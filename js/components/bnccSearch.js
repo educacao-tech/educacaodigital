@@ -168,11 +168,12 @@ export function initBnccSearch() {
 
         bnccCardsGrid.innerHTML = paginated.map(item => {
             const isSelected = selectedCodes.has(item.codigo);
+            const eixoKey = item.eixo === 'Pensamento Computacional' ? 'pc' : (item.eixo === 'Mundo Digital' ? 'md' : 'cd');
             return `
-            <div class="bncc-skill-card${isSelected ? ' is-selected-for-plan' : ''}">
+            <div class="bncc-skill-card${isSelected ? ' is-selected-for-plan' : ''}" data-eixo="${eixoKey}">
                 <div>
                     <div class="bncc-card-header">
-                        <span class="bncc-code-tag">${escapeHtml(item.icone)} ${escapeHtml(item.codigo)}</span>
+                        <span class="bncc-code-tag">${escapeHtml(item.codigo)}</span>
                         <span class="bncc-ano-tag">${escapeHtml(item.ano)}</span>
                     </div>
                     <div class="bncc-eixo-badge">
@@ -180,7 +181,7 @@ export function initBnccSearch() {
                     </div>
                     <h4>${escapeHtml(item.descricao)}</h4>
                     <div class="bncc-skill-exemplo">
-                        <strong>💡 Exemplo prático:</strong> ${escapeHtml(item.exemplo)}
+                        <strong>Exemplo prático:</strong> ${escapeHtml(item.exemplo)}
                     </div>
                 </div>
                 <div class="bncc-card-footer bncc-card-actions">
@@ -188,10 +189,12 @@ export function initBnccSearch() {
                         ${isSelected ? '✓ No Plano' : '+ Plano'}
                     </button>
                     <button type="button" class="btn-copy-code" data-copy-text="${escapeHtml(item.codigo)}" title="Copiar apenas o código">
-                        📋 Código
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                        Código
                     </button>
                     <button type="button" class="btn-copy-code btn-copy-full" data-copy-text="${escapeHtml(item.codigo + ' - ' + item.descricao)}" title="Copiar código e descrição completa">
-                        📝 Copiar
+                        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Copiar
                     </button>
                 </div>
             </div>
