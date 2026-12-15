@@ -2888,28 +2888,52 @@ html[data-theme="dark"] .nav-links a:not(.btn-cta).active {
     color: #ffffff;
 }
 
-/* --- Hero Institucional (Paleta Oficial Batatais) --- */
+/* --- Hero Institucional Compacto (Paleta Oficial Batatais) --- */
 .hero {
     background:
         radial-gradient(circle at 12% 20%, rgba(65, 105, 186, 0.45) 0%, transparent 45%),
         radial-gradient(circle at 88% 80%, rgba(145, 48, 50, 0.28) 0%, transparent 48%),
         linear-gradient(135deg, #222654 0%, #383d7f 55%, #2d3e7e 100%);
     background-size: 160% 160%;
-    border-bottom: 5px solid #913032;
-    padding: 3.1rem 2rem 2.75rem;
+    border-bottom: 4px solid #913032;
+    padding: 1.75rem 1.5rem;
+    text-align: left;
+}
+
+.hero-content {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) auto;
+    grid-template-areas:
+        "badge actions"
+        "title actions"
+        "subtitle actions";
+    align-items: center;
+    column-gap: 2rem;
+    row-gap: 0.4rem;
 }
 
 .hero-badge {
+    grid-area: badge;
+    justify-self: start;
     background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(255, 255, 255, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.3);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    font-size: 0.78rem;
+    font-size: 0.7rem;
     font-weight: 700;
+    padding: 0.28rem 0.9rem;
+    margin-bottom: 0.25rem;
+    animation: none;
 }
 
 .hero h1 {
+    grid-area: title;
     font-family: var(--font-title);
+    font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+    line-height: 1.18;
+    margin-bottom: 0.2rem;
     text-transform: uppercase;
     letter-spacing: -0.01em;
     background: linear-gradient(180deg, #ffffff 0%, #e6ecff 100%);
@@ -2918,17 +2942,58 @@ html[data-theme="dark"] .nav-links a:not(.btn-cta).active {
     background-clip: text;
 }
 
+.hero-subtitle {
+    grid-area: subtitle;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    max-width: 660px;
+    margin: 0;
+    opacity: 0.92;
+}
+
+.hero-buttons {
+    grid-area: actions;
+    margin-bottom: 0;
+    gap: 0.6rem;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
 .btn-hero {
     border-radius: 1.5rem;
     text-transform: uppercase;
-    font-size: 0.82rem;
+    font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    padding: 0.85rem 1.75rem;
+    letter-spacing: 0.03em;
+    padding: 0.62rem 1.2rem;
     background: #ffffff;
     color: #383d7f;
-    border: 2px solid #ffffff;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    border: 1.5px solid #ffffff;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+@media (max-width: 960px) {
+    .hero {
+        text-align: center;
+        padding: 1.65rem 1.25rem;
+    }
+    .hero-content {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "badge"
+            "title"
+            "subtitle"
+            "actions";
+        justify-items: center;
+        row-gap: 0.5rem;
+    }
+    .hero-badge {
+        justify-self: center;
+    }
+    .hero-buttons {
+        justify-content: center;
+        margin-top: 0.65rem;
+    }
 }
 
 .btn-hero:hover {
@@ -3297,6 +3362,10 @@ html[data-theme="dark"] .accordion-count-pill.has-active {
     grid-template-columns: repeat(4, 1fr);
     gap: 0.85rem;
     padding: 0 1.35rem;
+}
+
+.accordion-content.is-filtered-single {
+    grid-template-columns: minmax(260px, 420px);
 }
 
 @media (max-width: 1024px) {

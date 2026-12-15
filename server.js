@@ -28,11 +28,11 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const ALLOWED_STATIC_EXTENSIONS = new Set([
-    '.html', '.css', '.js', '.json', '.webmanifest', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico'
+    '.html', '.css', '.js', '.json', '.webmanifest', '.xml', '.txt', '.png', '.jpg', '.jpeg', '.webp', '.svg', '.ico'
 ]);
 
 const COMPRESSIBLE_EXTENSIONS = new Set([
-    '.html', '.css', '.js', '.json', '.webmanifest', '.svg'
+    '.html', '.css', '.js', '.json', '.webmanifest', '.xml', '.txt', '.svg'
 ]);
 
 const BLOCKED_ROOT_FILES = new Set([
@@ -45,6 +45,8 @@ const MIME_TYPES = {
     '.js': 'text/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8',
     '.webmanifest': 'application/manifest+json; charset=utf-8',
+    '.xml': 'application/xml; charset=utf-8',
+    '.txt': 'text/plain; charset=utf-8',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
     '.jpeg': 'image/jpeg',

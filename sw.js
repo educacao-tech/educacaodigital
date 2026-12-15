@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edumidia-batatais-v1';
+const CACHE_NAME = 'edumidia-batatais-v2';
 const CORE_ASSETS = [
     './',
     './index.html',
@@ -25,23 +25,23 @@ self.addEventListener('activate', (event) => {
     );
 });
 
+// Network-First com fallback para Cache Offline:
+// Online: sempre entrega a versão mais recente (HTML/CSS/JS).
+// Offline: serve instantaneamente do cache local.
 self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return;
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
     event.respondWith(
-        caches.match(event.request).then((cached) => {
-            const networkFetch = fetch(event.request)
-                .then((res) => {
-                    if (res && res.status === 200) {
-                        const copy = res.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                    }
-                    return res;
-                })
-                .catch(() => cached);
-            return cached || networkFetch;
-        })
+        fetch(event.request)
+            .then((res) => {
+                if (res && res.status === 200) {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                }
+                return res;
+            })
+            .catch(() => caches.match(event.request))
     );
 });

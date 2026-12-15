@@ -211,24 +211,30 @@ export function initAccordions() {
 
                 targetSection.querySelectorAll('.accordion-item').forEach(item => {
                     const content = item.querySelector('.accordion-content');
-                    const groups = content ? content.querySelectorAll('.bimestre-group, > a.btn-bimestre') : [];
+                    const groups = content
+                        ? Array.from(content.children).filter(el => el.classList.contains('bimestre-group') || el.matches('a.btn-bimestre'))
+                        : [];
 
                     if (selectedBim === 'all') {
                         groups.forEach(el => { el.style.display = ''; });
+                        if (content) {
+                            content.classList.remove('is-filtered-single');
+                            content.style.maxHeight = '0px';
+                        }
                         item.removeAttribute('open');
                         item.classList.remove('is-open');
-                        if (content) content.style.maxHeight = '0px';
                     } else {
-                        let idx = 0;
-                        groups.forEach(el => {
-                            idx++;
+                        groups.forEach((el, idx) => {
                             const text = el.textContent || '';
-                            const matches = text.includes(`${selectedBim}º Bimestre`) || idx === parseInt(selectedBim, 10);
+                            const matches = text.includes(`${selectedBim}º Bimestre`) || (idx + 1) === parseInt(selectedBim, 10);
                             el.style.display = matches ? '' : 'none';
                         });
                         item.setAttribute('open', '');
                         item.classList.add('is-open');
-                        if (content) content.style.maxHeight = 'none';
+                        if (content) {
+                            content.classList.add('is-filtered-single');
+                            content.style.maxHeight = 'none';
+                        }
                     }
                 });
             });
